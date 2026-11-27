@@ -1919,18 +1919,21 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     7. POR QUÉ TÚ (tarjetas que se voltean)
+     7. POR QUÉ TÚ (tarjetas y lectura compacta en celular)
      ========================================================= */
   const reasonsGrid = $("#reasonsGrid");
   if (reasonsGrid) {
     const words = ["Uno", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve", "Diez"];
+    const titles = ["Puedo ser yo", "Tu forma de ser", "Lo cotidiano", "Me inspiras", "Encontrarnos", "Seguir eligiéndote"];
+    const compactReasons = matchMedia("(max-width: 820px)");
     reasonsGrid.innerHTML = CONFIG.reasons.map((text, i) => `
       <button class="reason" type="button" aria-pressed="false" aria-label="Razón ${i + 1}. Toca para descubrirla">
         <span class="reason-inner">
           <span class="reason-front">
             <span class="reason-heart">♡</span>
             <span class="reason-num">${words[i] || i + 1}</span>
-            <span class="reason-hint">toca para descubrir</span>
+            <span class="reason-title">${titles[i] || `Razón ${i + 1}`}</span>
+            <span class="reason-hint"><span class="reason-hint-full">toca para descubrir</span><span class="reason-hint-mobile">Toca para leer</span></span>
           </span>
           <span class="reason-back">
             <span class="reason-text">${text}</span>
@@ -1938,6 +1941,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </span>
         </span>
       </button>`).join("");
+    const reasonCards = $$(".reason", reasonsGrid);
 
     // contador: un corazón que se llena por cada razón descubierta
     const totalR = CONFIG.reasons.length;
@@ -1952,15 +1956,40 @@ document.addEventListener("DOMContentLoaded", () => {
     reasonsGrid.after(prog);
     const rpHearts = $$(".rp-hearts svg", prog), rpText = $(".rp-text", prog);
 
+    const syncReasonAccess = () => reasonCards.forEach((card, i) => {
+      if (compactReasons.matches) {
+        card.classList.remove("flipped");
+        $(".reason-inner", card).style.transform = "";
+        card.removeAttribute("aria-pressed");
+        card.setAttribute("aria-haspopup", "dialog");
+        card.setAttribute("aria-controls", "reader");
+        card.setAttribute("aria-label", `Razón ${i + 1}: ${titles[i] || words[i] || i + 1}. ${found.has(i) ? "Volver a leer" : "Leer mensaje"}`);
+      } else {
+        const flipped = card.classList.contains("flipped");
+        card.removeAttribute("aria-haspopup");
+        card.removeAttribute("aria-controls");
+        card.setAttribute("aria-pressed", flipped);
+        card.setAttribute("aria-label", flipped ? `Razón ${i + 1}. ${CONFIG.reasons[i]}` : `Razón ${i + 1}. Toca para descubrirla`);
+      }
+    });
+    syncReasonAccess();
+    compactReasons.addEventListener("change", syncReasonAccess);
+
     reasonsGrid.addEventListener("click", (e) => {
       const card = e.target.closest(".reason");
-      if (!card) return;
-      const flipped = card.classList.toggle("flipped");
-      card.setAttribute("aria-pressed", flipped);
-      if (flipped) burst(e.clientX || card.getBoundingClientRect().left + 40, e.clientY || card.getBoundingClientRect().top + 40, 14);
-      const idx = $$(".reason", reasonsGrid).indexOf(card);
-      if (flipped && !found.has(idx)) {
+      if (!card || !reasonsGrid.contains(card)) return;
+      const idx = reasonCards.indexOf(card);
+      const revealed = compactReasons.matches || card.classList.toggle("flipped");
+      if (compactReasons.matches) {
+        card.focus({ preventScroll: true });
+        openReader({ kicker: `¿Por qué tú? · ${idx + 1} de ${totalR}`, title: titles[idx] || `Razón ${idx + 1}`, text: [CONFIG.reasons[idx]] });
+      } else if (revealed) {
+        burst(e.clientX || card.getBoundingClientRect().left + 40, e.clientY || card.getBoundingClientRect().top + 40, 14);
+      }
+      if (revealed && !found.has(idx)) {
         found.add(idx);
+        card.classList.add("discovered");
+        $(".reason-hint-mobile", card).textContent = "Leída ♡";
         const h = rpHearts[found.size - 1];
         if (h) h.classList.add("on");
         rpText.textContent = found.size === totalR ? `¡Descubriste las ${totalR}!` : `${found.size} de ${totalR} razones descubiertas`;
@@ -1969,13 +1998,14 @@ document.addEventListener("DOMContentLoaded", () => {
           setTimeout(() => { burstAt(prog, 30, 1.6); hearts(26); }, 400);
         }
       }
+      syncReasonAccess();
     });
 
     if (CAN_HOVER && !REDUCED) {
-      $$(".reason", reasonsGrid).forEach((card) => {
+      reasonCards.forEach((card) => {
         const inner = $(".reason-inner", card);
         card.addEventListener("pointermove", (e) => {
-          if (e.pointerType !== "mouse" || card.classList.contains("flipped")) return;
+          if (compactReasons.matches || e.pointerType !== "mouse" || card.classList.contains("flipped")) return;
           const r = card.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width - 0.5;
           const py = (e.clientY - r.top) / r.height - 0.5;
