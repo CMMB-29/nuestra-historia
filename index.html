@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0c0b">
+  <meta name="description" content="Una historia hecha para nosotros.">
+  <title>Nuestra historia ♡</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Ícono y modo "app" al guardarla en la pantalla de inicio del celular -->
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nosotros ♡">
+
+  <!-- Vista previa al compartir el enlace (WhatsApp, etc.). -->
+  <link rel="canonical" href="https://cmmb-29.github.io/nuestra-historia/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Nuestra historia ♡">
+  <meta property="og:description" content="Una historia hecha para nosotros.">
+  <meta property="og:url" content="https://cmmb-29.github.io/nuestra-historia/">
+  <meta property="og:image" content="https://cmmb-29.github.io/nuestra-historia/img/Momentos_Juntos/4.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/revista.css">
+  <script>document.documentElement.classList.add("js");if(matchMedia("(hover: none), (pointer: coarse)").matches)document.documentElement.classList.add("is-touch")</script>
+</head>
+
+<body class="locked">
+
+  <!-- ==========================================
+       INTRO
+  ========================================== -->
+  <div id="intro" role="dialog" aria-label="Bienvenida">
+    <div class="intro-photo" aria-hidden="true"></div>
+    <div class="intro-top" aria-hidden="true"><span>Nosotros · Nº 1</span><span>Edición única</span></div>
+    <div class="intro-inner">
+      <div class="intro-rings" aria-hidden="true"><i></i><i></i></div>
+      <p class="kicker intro-line" style="--d:.2s">Para ti, con todo mi corazón</p>
+      <h1 class="intro-line" style="--d:.55s">Hay historias que merecen ser guardadas.</h1>
+      <p class="intro-text intro-line" style="--d:.75s">Entre tantos lugares, tantas personas y tantos caminos posibles, terminamos encontrándonos nosotros.</p>
+      <div class="intro-foot intro-line" style="--d:1.1s">
+        <small>Un ejemplar<br>impreso para<br>una sola persona</small>
+        <button class="btn btn-glow seal-open" id="open" aria-label="Abre nuestra historia">
+          <svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="sealPath" d="M66 66 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs><text><textPath href="#sealPath" textLength="312" lengthAdjust="spacing">Abre nuestra historia · Ábrela ·</textPath></text></svg>
+          <span>♡</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="fx" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"><span></span></div>
+
+  <header>
+    <div class="controls">
+      <button class="icon" id="theme" aria-label="Cambiar tema">☾</button>
+      <button class="icon" id="music" aria-label="Activar música">♫</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==========================================
+         HERO
+    ========================================== -->
+    <section id="hero">
+      <div class="orbit orbit-a" aria-hidden="true"></div>
+      <div class="orbit orbit-b" aria-hidden="true"></div>
+      <!-- Nuestras miradas: nacen desde abajo, fundidas con el cielo, y aparecen cuando terminan de escribirse los nombres -->
+      <div class="hero-eyes" aria-hidden="true">
+        <img src="img/Rec_Restaurante/foto_9x16.jpg" alt="" decoding="async" fetchpriority="high">
+      </div>
+      <div class="cover-top" aria-hidden="true"><span>Edición Nº 1</span><span>Lima · 2026</span><span>Ejemplar único</span></div>
+      <div class="mast" aria-hidden="true">Nosotros</div>
+      <div class="hero-content center">
+        <div class="eyebrow hero-anim" style="--d:.1s">nuestro pequeño universo</div>
+        <h2 class="names hero-anim" style="--d:.3s">
+          <span class="name">Carlos</span>
+          <span class="amp">&amp;</span>
+          <span class="name">Jeanet</span>
+        </h2>
+        <p class="since hero-anim" style="--d:.6s" id="since">Nuestra historia empezó en 2026</p>
+        <div class="counter hero-anim" style="--d:.8s" id="counter"></div>
+        <p class="counter-phrase hero-anim" style="--d:1s" id="counterPhrase"></p>
+      </div>
+      <div class="cover-foot" aria-hidden="true">
+        <div class="cover-excl"><span class="tag">Exclusiva</span><p>Machu Picchu: crónica de nuestro primer viaje</p></div>
+        <span class="barcode-r" aria-hidden="true"><i></i><small>25·01·2026</small></span>
+      </div>
+      <a class="scroll" href="#reasons">desliza</a>
+    </section>
+
+    <!-- ==========================================
+         ÍNDICE DE LA REVISTA
+    ========================================== -->
+    <section id="indice">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>Nosotros — Nº 1</b><span>p. 02</span></div>
+        <div class="index-grid">
+          <div class="section-head reveal">
+            <div class="eyebrow">índice</div>
+            <h2 class="title">En este <span>número</span></h2>
+            <div class="toc-cover">
+              <img src="img/Rec_Restaurante/foto_9x16.jpg" alt="" loading="lazy" decoding="async">
+              <p>En portada: Carlos y Jeanet, fotografiados por ellos mismos.<small>Foto de portada · 2026</small></p>
+            </div>
+          </div>
+          <ol class="toc reveal">
+            <li><a href="#reasons" data-go="reasons"><span class="n">01</span><span class="t">¿Por qué tú?<small>Seis razones, bajo resaltador</small></span><span class="p">p. 04</span></a></li>
+            <li><a href="#journey" data-go="journey"><span class="n">02</span><span class="t">Dos caminos<small>De Venezuela a Perú</small></span><span class="p">p. 08</span></a></li>
+            <li><a href="#memories" data-go="memories"><span class="n">03</span><span class="t">Nuestra historia<small>Ensayo fotográfico</small></span><span class="p">p. 12</span></a></li>
+            <li><a href="#moments" data-go="moments"><span class="n">04</span><span class="t">Momentos juntos<small>Hoja de contactos</small></span><span class="p">p. 16</span></a></li>
+            <li><a href="#album" data-go="album"><span class="n">05</span><span class="t">Un álbum de nosotros<small>Galería · seis técnicas</small></span><span class="p">p. 20</span></a></li>
+            <li><a href="#playlist" data-go="playlist"><span class="n">06</span><span class="t">Banda sonora<small>Lado A y Lado B · 10 canciones</small></span><span class="p">p. 24</span></a></li>
+            <li><a href="#constellation" data-go="constellation"><span class="n">07</span><span class="t">Mapa del cielo<small>Seis estrellas por encontrar</small></span><span class="p">p. 30</span></a></li>
+            <li><a href="#letter" data-go="letter"><span class="n">08</span><span class="t">Carta del editor<small>Lo que no quiero dejar sin decir</small></span><span class="p">p. 34</span></a></li>
+            <li><a href="#openwhen" data-go="openwhen"><span class="n">09</span><span class="t">Correspondencia<small>Ábrela cuando…</small></span><span class="p">p. 38</span></a></li>
+            <li><a href="#trip" data-go="trip"><span class="n">10</span><span class="t">Destino: Machu Picchu<small>Reportaje de viaje</small></span><span class="p">p. 42</span></a></li>
+            <li><a href="#dreams" data-go="dreams"><span class="n">11</span><span class="t">Pendientes<small>10 cosas que quiero vivir contigo</small></span><span class="p">p. 48</span></a></li>
+            <!-- Cápsula del tiempo desactivada temporalmente.
+            <li><a href="#capsule" data-go="capsule"><span class="n">12</span><span class="t">Próximo número<small>Cápsula del tiempo</small></span><span class="p">p. 52</span></a></li>
+            -->
+            <li><a href="#secret" data-go="secret"><span class="n">13</span><span class="t">Página oculta<small>Con palabra secreta</small></span><span class="p">p. 54</span></a></li>
+            <li><a href="#proposal" data-go="proposal"><span class="n">14</span><span class="t">Contraportada<small>Una pregunta</small></span><span class="p">p. 56</span></a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         POR QUÉ TÚ (tarjetas que se voltean)
+    ========================================== -->
+    <section id="reasons">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>01 · ¿Por qué tú?</b><span>p. 04</span></div>
+        <div class="section-head center reveal">
+          <div class="eyebrow">si alguna vez te lo preguntas</div>
+          <h2 class="title">¿Por qué <span>tú?</span></h2>
+          <p class="subtitle">No hay una sola razón. Hay pequeños detalles que, juntos, hicieron que fueras tú. Toca cada tarjeta para descubrirlos.</p>
+        </div>
+        <div class="reasons reveal" id="reasonsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         DOS CAMINOS
+    ========================================== -->
+    <section id="journey">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>02 · Dos caminos</b><span>p. 08</span></div>
+        <div class="section-head center reveal">
+          <div class="eyebrow">dos caminos</div>
+         <h2 class="title">
+  Dos caminos, <span>un mismo destino.</span>
+</h2>
+
+<div class="journey-intro">
+
+  <p class="subtitle">
+    Nacimos bajo cielos distintos, viviendo historias que
+    durante años parecían no tener nada en común.
+  </p>
+
+  <p class="subtitle">
+    Quién diría que aquel camino que comencé en 2018
+    terminaría acercándome a una de las coincidencias
+    más hermosas de mi vida:
+  </p>
+
+  <p class="journey-dedication">
+    Encontrarte a ti, mi Jeanet.
+  </p>
+
+</div>
+        </div>
+
+        <div class="journey reveal">
+          <div class="travel-map-card">
+            <div class="route-wrapper" id="route">
+              <svg class="route-svg" viewBox="0 0 500 180" preserveAspectRatio="none" aria-hidden="true">
+                <path class="path-bg" d="M 80 100 Q 250 -10 420 100" />
+                <path class="path-active" id="routePath" d="M 80 100 Q 250 -10 420 100" />
+              </svg>
+
+              <div class="plane-badge" id="plane" aria-hidden="true"><span class="plane-icon">✈️</span></div>
+
+              <div class="location-pin pin-left">
+                <div class="pin-dot"><span class="pulse-ring"></span></div>
+                <div class="pin-info">
+                  <span class="code">VE</span>
+                  <span class="pin-name">Venezuela</span>
+                  <span class="pin-year">de aquí vengo</span>
+                </div>
+              </div>
+
+              <div class="location-pin pin-right">
+                <div class="pin-dot"><span class="pulse-ring"></span></div>
+                <div class="pin-info">
+                  <span class="code">PE</span>
+                  <span class="pin-name">Perú</span>
+                  <span class="pin-year">aquí te encontré</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-footer">
+              <span class="journey-badge">Dos historias alineadas hacia un mismo destino</span>
+            </div>
+          </div>
+
+          <div class="story-steps" id="storySteps">
+            <article class="step active">
+              <b>2018</b>
+              <h3>Un camino que aún no conocía su destino</h3>
+              <p>Llegué a Perú con una maleta llena de sueños, incertidumbres y deseos de construir un futuro. Lo que jamás imaginé fue que aquella decisión también me estaba acercando a alguien que, años después, se convertiría en una de las personas más especiales de mi vida. <strong>Sin saberlo, ya estaba un poquito más cerca de ti.</strong></p>
+            </article>
+            <article class="step">
+              <b>2025</b>
+              <h3>El año en que apareciste tú</h3>
+              <p>Entre tantas personas y tantas coincidencias posibles, nuestros caminos finalmente se cruzaron. Comenzamos a hablar sin imaginar que aquellas primeras conversaciones serían el inicio de algo tan maravilloso. Poco sabía yo que detrás de cada conversación estaba la mujer a la que hoy le dedico mis canciones, mis palabras y tantos de mis pensamientos. <strong>Sin darnos cuenta, comenzábamos a escribir nuestra historia.</strong></p>
+            </article>
+            <article class="step">
+              <b>2026</b>
+              <h3>El año en que nació nuestro nosotros</h3>
+              <p>Llegaron nuestras primeras salidas, las miradas, las risas y aquellos momentos en los que el tiempo parecía pasar demasiado rápido cuando estábamos juntos. Poco a poco, comencé a descubrir lo bonito que era tenerte en mi vida y la inmensa ilusión que me hacía seguir compartiéndola contigo. Hoy entiendo que, aunque nuestros caminos comenzaron a miles de kilómetros de distancia, tuvieron la maravillosa suerte de encontrarse. <strong>Y qué felicidad tan grande poder llamar «nuestra historia» a esta hermosa coincidencia.</strong></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- ==========================================
+     NUESTRA HISTORIA — RECUERDOS DE NOSOTROS
+========================================== -->
+<section id="memories">
+  <div class="container">
+
+    <div class="folio" aria-hidden="true">
+      <b>03 · Nuestra historia</b>
+      <span>p. 12</span>
+    </div>
+
+    <div class="section-head center reveal">
+      <div class="eyebrow">instantes que mi corazón nunca olvidará</div>
+
+      <h2 class="title">
+        Así comenzó <span>lo nuestro</span>
+      </h2>
+
+      <p class="subtitle">
+        Si las fotografías pudieran hablar, estas contarían
+        cómo, sin darme cuenta, comenzaste a ocupar un lugar
+        cada vez más especial en mi corazón. Tres instantes,
+        miles de sentimientos y una historia que me hace
+        inmensamente feliz recordar.
+      </p>
+    </div>
+
+    <div class="timeline">
+
+      <!-- PRIMER RECUERDO -->
+      <article class="memory reveal">
+
+        <figure class="memory-media polaroid" data-lightbox="memories">
+          <img src="img/1.jpg"
+               alt="Una de nuestras primeras salidas"
+               loading="lazy"
+               decoding="async">
+
+          <figcaption>cuando todo comenzaba ♡</figcaption>
+        </figure>
+
+        <span class="memory-dot" aria-hidden="true"></span>
+
+        <div class="memory-copy">
+
+          <div class="date">2026 · Nuestras primeras salidas</div>
+
+          <h3>Sin saber lo mucho que llegaría a quererte</h3>
+
+          <p>
+            Cada vez que miro esta fotografía, me invade una
+            nostalgia muy bonita. Recuerdo verte cantar,
+            disfrutar de la música y sonreír con esa felicidad
+            tan genuina que tanto me encanta de ti.
+          </p>
+
+          <p>
+            Mientras tú disfrutabas de aquel momento, yo
+            comenzaba a descubrir pequeños detalles de ti
+            que despertaban en mí una ilusión que todavía
+            no sabía cómo explicar.
+          </p>
+
+          <p>
+            En aquel entonces no imaginaba cuántas canciones
+            terminaría dedicándote, cuántas veces desearía
+            abrazarte ni lo importante que llegarías a ser
+            para mí.
+          </p>
+
+          <p>
+            <strong>
+              Qué bonito habría sido saber que aquella mujer
+              a la que estaba comenzando a conocer sería
+              la misma a la que hoy le dedicaría una página
+              entera de mi vida.
+            </strong>
+          </p>
+
+        </div>
+      </article>
+
+
+      <!-- SEGUNDO RECUERDO -->
+      <article class="memory reveal">
+
+        <figure class="memory-media polaroid" data-lightbox="memories">
+          <img src="img/2.JPG"
+               alt="Descubriendo lo bonito de estar juntos"
+               loading="lazy"
+               decoding="async">
+
+          <figcaption>cada día un poquito más cerca ♡</figcaption>
+        </figure>
+
+        <span class="memory-dot" aria-hidden="true"></span>
+
+        <div class="memory-copy">
+
+          <div class="date">2026 · Mientras crecía lo nuestro</div>
+
+          <h3>Y poco a poco, comenzaste a ser parte de mis días</h3>
+
+          <p>
+            Fueron pasando los meses y lo más bonito no fue
+            solamente conocerte mejor, sino descubrir la
+            felicidad que sentía mientras lo hacía.
+          </p>
+
+          <p>
+            Aprendimos a conocernos más allá de nuestras
+            primeras impresiones. Descubrimos nuestras
+            ocurrencias, nuestras diferencias, nuestras
+            maneras de sentir y esa complicidad tan nuestra
+            que hace que podamos ser nosotros mismos cuando
+            estamos juntos.
+          </p>
+
+          <p>
+            Comencé a extrañarte después de despedirnos,
+            a ilusionarme con nuestra próxima salida y a
+            descubrir que muchas de las cosas bonitas que
+            deseaba vivir comenzaba a imaginarlas contigo.
+          </p>
+
+          <p>
+            Y mientras más conocía a la mujer que eres,
+            más razones encontraba para admirarte,
+            cuidarte y quererte muchísimo.
+          </p>
+
+          <p>
+            <strong>
+              Lo maravilloso no fue descubrir que eras
+              perfecta, sino descubrir que, siendo tú misma,
+              tenías todo aquello que hacía tan feliz
+              a mi corazón.
+            </strong>
+          </p>
+
+        </div>
+      </article>
+
+
+      <!-- TERCER RECUERDO -->
+      <article class="memory reveal">
+
+        <figure class="memory-media polaroid" data-lightbox="memories">
+          <img src="img/3.JPG"
+               alt="Nuestro primer concierto juntos"
+               loading="lazy"
+               decoding="async">
+
+          <figcaption>una noche que viviría mil veces ♡</figcaption>
+        </figure>
+
+        <span class="memory-dot" aria-hidden="true"></span>
+
+        <div class="memory-copy">
+
+          <div class="date">Un recuerdo para toda la vida</div>
+
+          <h3>Entre miles de personas, mi momento favorito eras tú</h3>
+
+          <p>
+            Nuestro primer concierto juntos ocupa un lugar
+            profundamente especial en mi corazón. Fue una
+            de esas noches que quisiera poder guardar intactas
+            para regresar a ellas cada vez que quisiera
+            revivir aquella felicidad.
+          </p>
+
+          <p>
+            Entre la música, las luces y todas las emociones
+            de aquella noche, tuve la maravillosa suerte de
+            compartir contigo algo que significaba mucho
+            para mí.
+          </p>
+
+          <p>
+            Y aunque fueron muchas las canciones que escuchamos,
+            lo que más bonito recuerdo es haber estado ahí,
+            a tu lado, compartiendo una experiencia que desde
+            entonces nos pertenece únicamente a nosotros.
+          </p>
+
+          <p>
+            Quizás dentro de muchos años olvidemos el orden
+            de las canciones o algunos detalles de aquella
+            noche. Pero hay algo que espero recordar siempre:
+            lo inmensamente feliz que me sentía por estar
+            viviéndola contigo.
+          </p>
+
+          <p>
+            <strong>
+              Si la vida me permitiera regresar a esa noche,
+              no cambiaría absolutamente nada. Solo volvería
+              a elegir estar ahí, junto a ti, disfrutando
+              de la maravillosa suerte de haberte encontrado.
+            </strong>
+          </p>
+
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+    <!-- ==========================================
+         MOMENTOS JUNTOS
+    ========================================== -->
+    <section id="moments">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>04 · Momentos juntos</b><span>p. 16</span></div>
+        <div class="section-head center reveal">
+          <div class="eyebrow">lo que más amo hacer contigo</div>
+          <h2 class="title">Nuestros <span>momentos juntos</span></h2>
+          <p class="subtitle">Toca cada imagen para descubrir lo que significa para mí.</p>
+        </div>
+
+        <div class="moments-grid reveal">
+
+          <div class="moment-card" tabindex="0">
+            <div class="moment-carousel">
+              <img src="img/Rec_Cine/IMG_6674.jpg" alt="Nuestras idas al cine 1" class="active" loading="lazy" decoding="async">
+              <img src="img/Rec_Cine/IMG_6676.jpg" alt="Nuestras idas al cine 2" loading="lazy" decoding="async">
+              <img src="img/Rec_Cine/IMG_6669.jpg" alt="Nuestras idas al cine 3" loading="lazy" decoding="async">
+            </div>
+            <span class="moment-chip">Ir al cine 🍿</span>
+            <div class="moment-overlay">
+              <span class="moment-tag">Ir al cine 🍿</span>
+              <p class="moment-text">"Me encanta ir al cine contigo, comer canchita y disfrutar de esos pequeños momentos que nos regala la vida."</p>
+              <button class="moment-more" type="button">Ver fotos</button>
+            </div>
+          </div>
+
+          <div class="moment-card" tabindex="0">
+            <div class="moment-carousel">
+              <img src="img/Rec_Restaurante/IMG_8120.jpg" alt="Comiendo juntos 1" class="active" loading="lazy" decoding="async">
+              <img src="img/Rec_Restaurante/IMG_8148.jpg" alt="Comiendo juntos 2" loading="lazy" decoding="async">
+              <img src="img/Rec_Restaurante/IMG_8575.JPG" alt="Comiendo juntos 3" loading="lazy" decoding="async">
+              <img src="img/Rec_Restaurante/IMG_8577.JPG" alt="Comiendo juntos 4" loading="lazy" decoding="async">
+              <img src="img/Rec_Restaurante/IMG_8583.JPG" alt="Comiendo juntos 5" loading="lazy" decoding="async">
+              <img src="img/Rec_Restaurante/foto_9x16.jpg" alt="Comiendo juntos 6" loading="lazy" decoding="async">
+            </div>
+            <span class="moment-chip">Nuestras cenas 🍷</span>
+            <div class="moment-overlay">
+              <span class="moment-tag">Nuestras cenas 🍷</span>
+              <p class="moment-text">"No importa a dónde vayamos a comer, siempre buscamos la manera de hacer cada momento único y especial."</p>
+              <button class="moment-more" type="button">Ver fotos</button>
+            </div>
+          </div>
+
+          <div class="moment-card" tabindex="0">
+            <div class="moment-carousel">
+              <img src="img/Rec_Loritos/IMG_8618.jpg" alt="Con Milo y Gringo 1" class="active" loading="lazy" decoding="async">
+              <img src="img/Rec_Loritos/IMG_8642.jpg" alt="Con Milo y Gringo 2" loading="lazy" decoding="async">
+              <img src="img/Rec_Loritos/IMG_8647.jpg" alt="Con Milo y Gringo 3" loading="lazy" decoding="async">
+            </div>
+            <span class="moment-chip">Milo y Gringo 🦜</span>
+            <div class="moment-overlay">
+              <span class="moment-tag">Milo y Gringo 🦜</span>
+              <p class="moment-text">"Conocer a Milo y Gringo fue cumplir un sueño que tenía desde hace mucho tiempo. Ese día significó muchísimo para mí y me hizo inmensamente feliz a tu lado."</p>
+              <button class="moment-more" type="button">Ver fotos</button>
+            </div>
+          </div>
+
+          <div class="moment-card" tabindex="0">
+            <div class="moment-carousel">
+              <img src="img/Rec_Locuras/IMG_1970.jpg" alt="Nuestras locuras 1" class="active" loading="lazy" decoding="async">
+              <img src="img/Rec_Locuras/IMG_3120.jpg" alt="Nuestras locuras 2" loading="lazy" decoding="async">
+              <img src="img/Rec_Locuras/IMG_3282.jpg" alt="Nuestras locuras 3" loading="lazy" decoding="async">
+              <img src="img/Rec_Locuras/IMG_3393.jpg" alt="Nuestras locuras 4" loading="lazy" decoding="async">
+              <img src="img/Rec_Locuras/IMG_3142.jpg" alt="Nuestras locuras 5" loading="lazy" decoding="async">
+              <img src="img/Rec_Locuras/IMG_3251.jpg" alt="Nuestras locuras 6" loading="lazy" decoding="async">
+              <img src="img/Rec_Locuras/IMG-20260709-WA0064.jpg" alt="Nuestras locuras 7" loading="lazy" decoding="async">
+              <img src="img/Rec_Locuras/IMG_1517.JPG" alt="Nuestras locuras 8" loading="lazy" decoding="async">
+              <img src="img/Rec_Locuras/IMG-20260420-WA0176.jpg" alt="Nuestras locuras 9" loading="lazy" decoding="async">
+              <img src="img/Rec_Locuras/IMG-20260528-WA0047.jpg" alt="Nuestras locuras 10" loading="lazy" decoding="async">
+            </div>
+            <span class="moment-chip">Compañera de locuras 🤪</span>
+            <div class="moment-overlay">
+              <span class="moment-tag">Mi compañera de locuras 🤪</span>
+              <p class="moment-text">"Amo cada risa, cada ocurrencia y lo mucho que disfruto estar a tu lado. Gracias por ser mi compañera de locuras y por crear esos momentos que solo nosotros sabemos cuánto valen."</p>
+              <button class="moment-more" type="button">Ver fotos</button>
+            </div>
+          </div>
+
+          <div class="moment-card" tabindex="0">
+            <div class="moment-carousel">
+              <img src="img/Rec_Flores/IMG_9430.JPG" alt="Tus flores amarillas 1" class="active" loading="lazy" decoding="async">
+              <img src="img/Rec_Flores/IMG_9372.JPG" alt="Tus flores amarillas 2" loading="lazy" decoding="async">
+              <img src="img/Rec_Flores/IMG_9340.jpg" alt="Tus flores amarillas 3" loading="lazy" decoding="async">
+              <img src="img/Rec_Flores/IMG_9325.jpg" alt="Tus flores amarillas 4" loading="lazy" decoding="async">
+              <img src="img/Rec_Flores/IMG_9517.jpg" alt="Tus flores amarillas 5" loading="lazy" decoding="async">
+            </div>
+            <span class="moment-chip">Flores amarillas 🌻</span>
+            <div class="moment-overlay">
+              <span class="moment-tag">Tus primeras flores amarillas 🌻</span>
+              <p class="moment-text">"Un día único y muy especial al darte por primera vez tus flores amarillas. Ese encuentro nos regaló un momento de tranquilidad y felicidad plena que siempre guardaré en el corazón."</p>
+              <button class="moment-more" type="button">Ver fotos</button>
+            </div>
+          </div>
+
+          <div class="moment-card" tabindex="0">
+            <div class="moment-carousel">
+              <img src="img/Rec_Candlelight/candlelight-01.jpg" alt="Nuestro primer Candlelight 1" class="active" loading="lazy" decoding="async">
+              <img src="img/Rec_Candlelight/candlelight-02.jpg" alt="Nuestro primer Candlelight 2" loading="lazy" decoding="async">
+              <img src="img/Rec_Candlelight/candlelight-03.jpg" alt="Nuestro primer Candlelight 3" loading="lazy" decoding="async">
+              <img src="img/Rec_Candlelight/candlelight-04.jpg" alt="Nuestro primer Candlelight 4" loading="lazy" decoding="async">
+              <img src="img/Rec_Candlelight/candlelight-05.jpg" alt="Nuestro primer Candlelight 5" loading="lazy" decoding="async">
+              <img src="img/Rec_Candlelight/candlelight-06.jpg" alt="Nuestro primer Candlelight 6" loading="lazy" decoding="async">
+              <img src="img/Rec_Candlelight/candlelight-07.jpg" alt="Nuestro primer Candlelight 7" loading="lazy" decoding="async">
+              <img src="img/Rec_Candlelight/candlelight-08.jpg" alt="Nuestro primer Candlelight 8" loading="lazy" decoding="async">
+              <img src="img/Rec_Candlelight/candlelight-09.jpg" alt="Nuestro primer Candlelight 9" loading="lazy" decoding="async">
+              <img src="img/Rec_Candlelight/candlelight-10.jpg" alt="Nuestro primer Candlelight 10" loading="lazy" decoding="async">
+            </div>
+            <span class="moment-chip">Candlelight 🕯️</span>
+            <div class="moment-overlay">
+              <span class="moment-tag">Nuestro primer Candlelight 🕯️</span>
+              <p class="moment-text">"Nuestro primer Candlelight fue un tributo a Linkin Park, tu banda favorita. Escuchar esas canciones a la luz de cientos de velas, contigo a mi lado, es un recuerdo que guardaré para siempre."</p>
+              <button class="moment-more" type="button">Ver fotos</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ÁLBUM (carrusel 3D)
+    ========================================== -->
+    <section id="album">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>05 · Galería</b><span>p. 20</span></div>
+        <div class="section-head center reveal">
+          <div class="eyebrow">instantes</div>
+          <h2 class="title">Un álbum de <span>nosotros</span></h2>
+          <p class="subtitle">Nosotros, dibujados de mil maneras distintas.</p>
+        </div>
+
+        <div class="album reveal">
+          <div class="coverflow" id="coverflow" tabindex="0" aria-label="Álbum de fotos. Usa las flechas para moverte.">
+            <figure class="cf-item" data-caption="Al óleo">
+              <img src="img/Momentos_Juntos/1.jpg" alt="Nosotros pintados al óleo" loading="lazy" decoding="async">
+            </figure>
+            <figure class="cf-item" data-caption="En cómic">
+              <img src="img/Momentos_Juntos/2.jpg" alt="Nosotros en cómic" loading="lazy" decoding="async">
+            </figure>
+            <figure class="cf-item" data-caption="En polaroid">
+              <img src="img/Momentos_Juntos/3.jpg" alt="Nosotros en polaroid" loading="lazy" decoding="async">
+            </figure>
+            <figure class="cf-item" data-caption="A lápiz">
+              <img src="img/Momentos_Juntos/4.jpg" alt="Nosotros dibujados a lápiz" loading="lazy" decoding="async">
+            </figure>
+            <figure class="cf-item" data-caption="En acuarela">
+              <img src="img/Momentos_Juntos/5.jpg" alt="Nosotros en acuarela" loading="lazy" decoding="async">
+            </figure>
+            <figure class="cf-item" data-caption="Con crayolas">
+              <img src="img/Momentos_Juntos/6.jpg" alt="Nosotros dibujados con crayolas" loading="lazy" decoding="async">
+            </figure>
+          </div>
+
+          <p class="cf-caption" id="cfCaption" aria-live="polite"></p>
+
+          <div class="slider-controls">
+            <button class="arrow" id="prev" aria-label="Foto anterior">‹</button>
+            <div class="dots" id="dots"></div>
+            <button class="arrow" id="next" aria-label="Foto siguiente">›</button>
+          </div>
+          <div class="cf-progress" aria-hidden="true"><span id="cfBar"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CANCIONES
+    ========================================== -->
+    <section id="playlist">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>06 · Banda sonora</b><span>p. 24</span></div>
+        <div class="section-head center reveal">
+          <div class="eyebrow">nuestra banda sonora</div>
+          <h2 class="title">Canciones <span>dedicadas para ti</span></h2>
+          <p class="subtitle">Cada una de estas letras guarda gran parte de todo el amor que siento por ti.</p>
+        </div>
+
+        <div class="songs-grid">
+
+          <article class="song-card reveal">
+            <div class="song-player">
+              <iframe title="Soñé, de Zoé" src="https://open.spotify.com/embed/track/2VhJ4nrPorAbySEgO4V0BS?utm_source=generator&amp;theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="song-info">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div>
+                <h3>Soñé</h3>
+                <p class="song-artist">Zoé</p>
+              </div>
+            </div>
+            <div class="song-dedication">
+              <p>Esta canción me hace pensar en ti porque, a veces, todavía me cuesta creer que entre tantos lugares, tantos caminos y tantas personas, la vida haya hecho que nuestros caminos se encontraran.</p>
+              <p>Llegaste a mi vida de una manera que jamás imaginé, y poco a poco te convertiste en alguien que ya no quiero imaginar fuera de ella. En ti he encontrado momentos que quiero guardar para siempre, abrazos que quiero repetir infinitas veces y una historia que, aunque todavía estamos escribiendo, significa muchísimo para mí.</p>
+            </div>
+            <button class="read-more" type="button">Leer dedicatoria completa</button>
+          </article>
+
+          <article class="song-card reveal">
+            <div class="song-player">
+              <iframe title="Loved by You, de Journey" src="https://open.spotify.com/embed/track/2Z7mISkdZfHbXZu72UU0oY?utm_source=generator&amp;theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="song-info">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div>
+                <h3>Loved by You</h3>
+                <p class="song-artist">Journey</p>
+              </div>
+            </div>
+            <div class="song-dedication">
+              <p>Hay algo que quiero que nunca olvides: entre todas las cosas bonitas que me ha regalado la vida, una de las que más agradezco es saber lo que se siente ser amado por ti.</p>
+              <p>No es solo tu cariño, tus abrazos o tu compañía; es saber que encontré a alguien con quien puedo compartir mis días, mis sueños y mi vida.</p>
+              <p>“Loved by You” me hace pensar en lo bonito que es saber que el corazón de la persona que amas también tiene un lugar para ti.</p>
+            </div>
+            <button class="read-more" type="button">Leer dedicatoria completa</button>
+          </article>
+
+          <article class="song-card reveal">
+            <div class="song-player">
+              <iframe title="When You Came into My Life, de Scorpions" src="https://open.spotify.com/embed/track/66kO1Sr99392GvDZWKdCiv?utm_source=generator&amp;theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="song-info">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div>
+                <h3>When You Came into My Life</h3>
+                <p class="song-artist">Scorpions</p>
+              </div>
+            </div>
+            <div class="song-dedication">
+              <p>Cuando escucho esta canción, inevitablemente pienso en el día en que llegaste a mi vida y en todo lo que cambió desde entonces.</p>
+              <p>No sabía que alguien podía llegar de una manera tan inesperada y terminar ocupando un lugar tan profundo en mi corazón. Antes de ti tenía mis propios planes, mis propios caminos… pero contigo apareció algo que no estaba buscando y que ahora no quisiera perder.</p>
+              <p>Me encanta pensar que, entre tantos caminos que pudimos tomar, la vida hizo que nuestros caminos se cruzaran. Y desde entonces, cada recuerdo contigo se ha convertido en una pequeña parte de la historia que más quiero seguir escribiendo.</p>
+              <p>Esta canción me recuerda justamente eso: <strong>lo hermoso que puede ser cuando alguien llega a tu vida y, sin darse cuenta, termina convirtiéndose en alguien que ya no imaginas fuera de ella.</strong></p>
+              <p>Gracias por haber llegado a la mía, mi amor. Y si pudiera volver a ese momento, volvería a encontrarte. Una y otra vez.</p>
+            </div>
+            <button class="read-more" type="button">Leer dedicatoria completa</button>
+          </article>
+
+          <article class="song-card reveal">
+            <div class="song-player">
+              <iframe title="You and I, de Scorpions" src="https://open.spotify.com/embed/track/659lSEpj2x1hRdpLCSO5Wk?utm_source=generator&amp;theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="song-info">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div>
+                <h3>You &amp; I</h3>
+                <p class="song-artist">Scorpions</p>
+              </div>
+            </div>
+            <div class="song-dedication">
+              <p>Cuando pienso en “You &amp; I”, pienso en nosotros y en todo lo que significa haber encontrado a una persona con la que puedo sentir que estoy exactamente donde quiero estar.</p>
+              <p>No necesito que nuestra historia sea perfecta ni que todos los días sean extraordinarios. Me basta con saber que, entre tantos caminos que existen, tengo la suerte de caminar uno de ellos contigo.</p>
+              <p>Quiero compartir contigo mucho más que los momentos bonitos: quiero estar en los días sencillos, en los planes que todavía no existen, en los sueños que aún nos quedan por cumplir y en todos esos pequeños momentos que algún día se convertirán en nuestros recuerdos favoritos.</p>
+              <p>Porque al final, cuando pienso en el futuro, no pienso solamente en lugares o cosas que quiero conocer. Pienso en quién quiero tener a mi lado mientras los conozco.</p>
+              <p>Y esa respuesta siempre serás tú.</p>
+            </div>
+            <button class="read-more" type="button">Leer dedicatoria completa</button>
+          </article>
+
+          <article class="song-card reveal">
+            <div class="song-player">
+              <iframe title="Lady, de Lionel Richie y Kenny Rogers" src="https://open.spotify.com/embed/track/7GH4ZnR9EsWC3bs8UnR0gx?utm_source=generator&amp;theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="song-info">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div>
+                <h3>Lady</h3>
+                <p class="song-artist">Lionel Richie &amp; Kenny Rogers</p>
+              </div>
+            </div>
+            <div class="song-dedication">
+              <p>Hay canciones que parecen hablar de un amor que no necesita demasiadas explicaciones, porque simplemente se siente. Y “Lady” me hace pensar en ti.</p>
+              <p>En la tranquilidad que encuentro cuando estoy contigo, en la forma en que poco a poco te convertiste en alguien indispensable para mí y en ese deseo de poder acompañarte no solo en los días bonitos, sino en todos los que todavía nos quedan por vivir.</p>
+              <p>Si algún día dudas de lo que significas para mí, quiero que recuerdes algo: entre tantas personas que pude conocer, mi corazón encontró en ti un lugar donde quiere quedarse por siempre.</p>
+              <p>Te quiero por quien eres, por lo que despiertas en mí y por todo lo que todavía podemos construir juntos.</p>
+            </div>
+            <button class="read-more" type="button">Leer dedicatoria completa</button>
+          </article>
+
+          <article class="song-card reveal">
+            <div class="song-player">
+              <iframe title="Everything I Do, I Do It for You, de Bryan Adams" src="https://open.spotify.com/embed/track/1Eb90nmqTrxylKFhcUzW8P?utm_source=generator&amp;theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="song-info">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div>
+                <h3>(Everything I Do) I Do It for You</h3>
+                <p class="song-artist">Bryan Adams</p>
+              </div>
+            </div>
+            <div class="song-dedication">
+              <p>Si alguna vez te preguntas cuánto significas para mí, creo que esta canción puede decir muchas de las cosas que a veces no sé cómo expresar.</p>
+              <p>Porque cuando quieres de verdad a alguien, empiezas a querer compartirlo todo: tus días, tus sueños, tus planes y hasta esos pequeños momentos que parecen no tener importancia, pero que contigo terminan significándolo todo.</p>
+              <p>Desde que llegaste a mi vida, muchas de las cosas que hago llevan un poco de nosotros. Y si buscas la razón para seguir construyendo, soñando y avanzando, quiero que sepas que esa razón siempre eres tú.</p>
+              <p>Porque te quiero, y porque todo lo que quiero construir contigo vale la pena cada día.</p>
+            </div>
+            <button class="read-more" type="button">Leer dedicatoria completa</button>
+          </article>
+
+          <article class="song-card reveal">
+            <div class="song-player">
+              <iframe title="Your Song, de Elton John" src="https://open.spotify.com/embed/track/38zsOOcu31XbbYj9BIPUF1?utm_source=generator&amp;theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="song-info">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div>
+                <h3>Your Song</h3>
+                <p class="song-artist">Elton John</p>
+              </div>
+            </div>
+            <div class="song-dedication">
+              <p>Si tuviera que escribir una canción para explicar lo que siento por ti, probablemente no encontraría las palabras perfectas. Pero sí sé que hablaría de nosotros.</p>
+              <p>De cómo llegaste a mi vida sin que supiera cuánto iba a significar tu presencia, de todos esos pequeños momentos que contigo se volvieron especiales y de la felicidad que encuentro simplemente en saber que existes y que estás a mi lado.</p>
+              <p>Esta canción me recuerda que el amor no siempre necesita grandes explicaciones. A veces basta con mirar a la persona que quieres y pensar: qué suerte la mía de haberte encontrado.</p>
+              <p>Y si alguna vez me preguntas qué canción te dedicaría para decirte cuánto significas para mí, sería esta. Porque, de alguna manera, también es nuestra canción.</p>
+            </div>
+            <button class="read-more" type="button">Leer dedicatoria completa</button>
+          </article>
+
+          <article class="song-card reveal">
+            <div class="song-player">
+              <iframe title="When a Man Loves a Woman, de Michael Bolton" src="https://open.spotify.com/embed/track/3ascnOSOR5MX901ylGuhcl?utm_source=generator&amp;theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="song-info">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div>
+                <h3>When a Man Loves a Woman</h3>
+                <p class="song-artist">Michael Bolton</p>
+              </div>
+            </div>
+            <div class="song-dedication">
+              <p>Cuando escucho esta canción, pienso en lo que significa quererte de verdad.</p>
+              <p>Porque cuando alguien llega a ocupar un lugar tan profundo en tu corazón, ya no se trata solamente de querer estar a su lado; se trata de querer cuidarla, acompañarla, verla feliz y compartir con ella todo lo que la vida tenga preparado.</p>
+              <p>Tú te convertiste en alguien por quien quiero dar lo mejor de mí, no porque tenga que hacerlo, sino porque nace de mí hacerlo.</p>
+              <p>Y si alguna vez quieres saber cuánto te quiero, quizá no encuentre las palabras exactas para explicarlo. Pero sí puedo decirte algo: cuando un hombre quiere de verdad, encuentra en esa persona un lugar al que siempre quiere volver.</p>
+              <p>Y para mí, ese lugar eres tú.</p>
+            </div>
+            <button class="read-more" type="button">Leer dedicatoria completa</button>
+          </article>
+
+          <article class="song-card reveal">
+            <div class="song-player">
+              <iframe title="Te quiero, de Hombres G" src="https://open.spotify.com/embed/track/6tu2FHuKL9C8pwNrityweQ?utm_source=generator&amp;theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="song-info">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div>
+                <h3>Te quiero</h3>
+                <p class="song-artist">Hombres G</p>
+              </div>
+            </div>
+            <div class="song-dedication">
+              <p>Hay canciones que simplemente escuchas, y hay otras que terminan guardando un momento de tu vida para siempre. Para mí, “Te quiero” es una de esas.</p>
+              <p>Esta canción significa mucho para mí porque dice, con una sencillez increíble, algo que muchas veces siento y que no siempre sé cómo explicarte: cuánto te quiero, cuánto significas para mí y lo feliz que me hace tenerte en mi vida.</p>
+              <p>Pero desde aquella noche en Pancho Fierro, esta canción tiene un significado todavía más especial.</p>
+              <p>Recuerdo estar frente a ti, cantándotela mientras te miraba a los ojos. Y recuerdo tu mirada… esa mirada en la que, por unos segundos, sentí que todo lo demás desaparecía. Me perdí en tus ojos, en tu expresión y en tu reacción mientras te la cantaba.</p>
+              <p>En ese instante no necesitaba nada más. Solo estar ahí, frente a ti, cantándote una canción que decía por mí todo aquello que sentía.</p>
+              <p>Por eso, cada vez que vuelva a escucharla, no pensaré solamente en Hombres G. Pensaré en ti, en nosotros, en aquella noche y en cómo me sentí mirándote a los ojos mientras te decía, a través de una canción, algo que mi corazón ya sabía: <strong>te quiero.</strong></p>
+            </div>
+            <button class="read-more" type="button">Leer dedicatoria completa</button>
+          </article>
+
+          <article class="song-card reveal">
+            <div class="song-player">
+              <iframe title="Te lo pido por favor, de Jaguares" src="https://open.spotify.com/embed/track/6iRkrVOhCjgKFB2cBWnx4M?utm_source=generator&amp;theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="song-info">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div>
+                <h3>Te lo pido por favor</h3>
+                <p class="song-artist">Jaguares</p>
+              </div>
+            </div>
+            <div class="song-dedication">
+              <p>Hay algo que esta canción me hace sentir cada vez que la escucho: lo mucho que puede llegar a significar una persona cuando ya forma parte de tu corazón.</p>
+              <p>Contigo aprendí que querer también significa cuidar, valorar y no dar por sentado a quien tienes a tu lado. Porque entre tantas cosas que pueden cambiar con el tiempo, hay una que siempre quiero conservar: nosotros.</p>
+              <p>Si alguna vez tuviera que pedirte algo, sería simplemente que nunca olvidemos todo lo que nos hizo encontrarnos, todo lo que hemos vivido y todo aquello que todavía nos queda por construir.</p>
+              <p>Porque te quiero en mis días, en mis planes, en mis recuerdos y en ese futuro que todavía no conocemos, pero que me ilusiona imaginar contigo.</p>
+              <p>Y si esta canción pudiera decirte algo de mi parte, sería esto: quédate en mi vida, porque no quiero imaginar la mía sin ti.</p>
+            </div>
+            <button class="read-more" type="button">Leer dedicatoria completa</button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CONSTELACIÓN (se dibuja un corazón)
+    ========================================== -->
+    <section id="constellation">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>07 · Mapa del cielo</b><span>p. 30</span></div>
+        <div class="section-head center reveal">
+          <div class="eyebrow">nuestro pequeño universo</div>
+          <h2 class="title">Toca una <span>estrella</span></h2>
+          <p class="subtitle">Cada estrella guarda algo que quiero que recuerdes. Encuéntralas todas.</p>
+        </div>
+        <div class="constellation reveal" id="starsBox">
+          <svg id="starSvg" viewBox="-200 -170 400 360" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Constelación"></svg>
+        </div>
+        <div class="star-message" id="starMessage" aria-live="polite">
+          <span id="starText">Elige una estrella… aquí hay algunas cosas para recordar siempre.</span>
+          <small id="starCount">0 de 6 estrellas encontradas</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CARTA (sobre con sello)
+    ========================================== -->
+    <section id="letter">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>08 · Carta del editor</b><span>p. 34</span></div>
+        <div class="section-head center reveal">
+          <div class="eyebrow">lo que no quiero dejar sin decir</div>
+          <h2 class="title">Una carta <span>para ti</span></h2>
+        </div>
+
+        <div class="envelope-wrap reveal" id="envelopeWrap">
+          <div class="envelope" id="envelope">
+            <div class="env-back"></div>
+            <div class="env-peek"><span>Para ti ♡</span></div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <button class="seal" id="openLetter" aria-label="Abrir la carta"><span>♡</span></button>
+          </div>
+          <p class="env-hint">Toca el sello para abrirla</p>
+        </div>
+
+        <!-- ✏️ BORRADOR DE LA CARTA: cámbialo con tus propias palabras.
+             Cada <p> es un párrafo. -->
+        <article class="letter" id="letterPaper" hidden>
+
+  <p class="letter-greeting">Mi amor:</p>
+
+  <p>No sabes cuántas veces sonreí mientras creaba esta página para ti. Cada fotografía que elegía, cada canción que escuchaba y cada recuerdo que volvía a mi mente me hacían detenerme por un momento y pensar en lo afortunado que soy de haberte encontrado.</p>
+
+  <p>Hubo momentos en los que dejé de escribir para quedarme mirando tus fotografías. Y mientras observaba tu sonrisa, recordaba nuestras primeras salidas, nuestras primeras conversaciones y aquella sensación tan bonita de estar descubriendo a alguien que, sin saberlo, comenzaba a ocupar un lugar muy especial en mi corazón.</p>
+
+  <p>Si tan solo pudiera regresar al día en que empezamos a hablar y contarme a mí mismo todo lo que llegaría a sentir por ti, seguramente me habría costado creerlo. No sabía que detrás de aquellas primeras conversaciones estaba la mujer que terminaría convirtiéndose en mi pensamiento favorito, en mi compañera de aventuras y en una de las razones más bonitas de mi felicidad.</p>
+
+  <p>Y es que tienes algo que todavía no sé explicar del todo.</p>
+
+  <p>Hay algo en tu mirada que me hace querer detener el tiempo. Algo en tu sonrisa que me hace feliz incluso cuando no soy yo quien la provoca. Algo en tu manera de ser que me invita a conocerte cada día un poquito más. Y algo en tus abrazos que hace que, por un instante, no tenga ninguna prisa por estar en otro lugar.</p>
+
+  <p>Me encanta verte feliz. Me encanta escucharte hablar de las cosas que te gustan, verte cantar, reírnos de nuestras ocurrencias y descubrir esas pequeñas partes de ti que hacen que seas tan única. Me encanta compartir contigo momentos que quizás no necesitan una fotografía para ser recordados, porque hay instantes que se quedan guardados en un lugar mucho más profundo.</p>
+
+  <p>Y si supieras cuántas veces, estando frente a ti, me he quedado mirándote mientras pensaba en silencio: «Qué bonita es esta mujer. Qué suerte tengo de estar aquí, viviendo esto con ella».</p>
+
+  <p>Quiero que sepas que te quiero mucho, Jeanet. Muchísimo más de lo que probablemente imaginas y mucho más de lo que a veces consigo expresar con palabras.</p>
+
+  <p>Te quiero por quien eres, no solamente por cómo me haces sentir. Te quiero por esa mujer que tiene sus propios sueños, sus ilusiones, sus fortalezas, sus inseguridades y su manera tan particular de mirar la vida. Te quiero en tus días más felices, pero también quiero acompañarte en aquellos días en los que sonreír te resulte un poquito más difícil.</p>
+
+  <p>No tienes que estar siempre bien, ni tener todas las respuestas, ni ser perfecta para que yo pueda admirarte. Quiero que a mi lado tengas la tranquilidad de ser tú misma, sin miedo, sin filtros y sin sentir que necesitas demostrarme nada.</p>
+
+  <p>Quiero conocer cada una de tus etapas. Quiero celebrar tus triunfos como si fueran míos, escuchar tus sueños aunque todavía parezcan lejanos, apoyarte cuando las cosas no salgan como esperabas y recordarte, todas las veces que sean necesarias, lo valiosa y maravillosa que eres.</p>
+
+  <p>Y cuando la vida se vuelva un poquito difícil, quiero que encuentres en mis brazos un lugar donde puedas descansar. Que nunca te falten mis ganas de escucharte, mi paciencia para comprenderte ni mi cariño para acompañarte.</p>
+
+  <p>Porque no quiero estar presente únicamente en las fotografías más bonitas de tu vida. Quiero estar también en esos momentos que nadie fotografía, pero en los que más necesitamos sentir que alguien está a nuestro lado.</p>
+
+  <p>Quiero seguir conquistándote, incluso cuando ya conozca de memoria tus gustos, tus gestos y tus ocurrencias. Seguir sorprendiéndote con flores, dedicándote canciones, invitándote a salir y buscando nuevas maneras de hacerte sonreír. No quiero que el paso del tiempo convierta en costumbre algo que hoy considero un privilegio: tenerte en mi vida.</p>
+
+  <p>Me emociona pensar que todavía nos quedan tantas primeras veces.</p>
+
+  <p>Nuestro primer viaje juntos, nuevos lugares por descubrir, canciones que todavía no sabemos que terminarán siendo especiales para nosotros, fotografías que aún no hemos tomado y momentos que hoy ni siquiera podemos imaginar, pero que algún día recordaremos con el corazón lleno de felicidad.</p>
+
+  <p>A veces pienso en lo bonito que sería volver a abrir esta página dentro de muchos años. Estar sentados uno al lado del otro, mirar nuestras fotografías, escuchar estas canciones y reírnos al recordar todas las locuras que hacíamos. Imaginar que aquellos sueños que hoy tenemos escritos aquí sean, para entonces, recuerdos de cosas que realmente vivimos juntos.</p>
+
+  <p>Y quizás, mientras volvemos a leer esta carta, pueda mirarte a los ojos y decirte que aquella mujer a la que le escribí todas estas palabras sigue siendo la misma mujer a la que me hace inmensamente feliz tener a mi lado.</p>
+
+  <p>Esta página tiene fotografías, canciones, recuerdos y sueños. Pero lo más importante que guarda no se puede ver ni escuchar: es el cariño con el que hice cada pequeño detalle para ti.</p>
+
+  <p>Porque mientras la creaba, imaginaba tu reacción. Imaginaba tu sonrisa al descubrir cada sorpresa, tu mirada al recordar nuestros momentos y esa expresión tan tuya que tanto me gusta. Quería regalarte algo diferente, algo que no pudiera encontrarse en ninguna tienda, algo que no existiera para nadie más.</p>
+
+  <p>Algo que llevara un pedacito de mí y muchísimo de ti.</p>
+
+  <p>Por eso hice todo esto, mi amor. Porque quería que tuvieras un pequeño lugar en el mundo al que pudieras volver cada vez que quisieras recordar lo especial que eres para alguien.</p>
+
+  <p>Y ese alguien soy yo.</p>
+
+  <p>Si alguna vez tienes un día difícil, si alguna vez dudas de lo maravillosa que eres o simplemente necesitas recordar cuánto te quiero, vuelve aquí. Estas palabras seguirán esperándote, nuestras canciones seguirán guardando nuestros recuerdos y cada rincón de esta página seguirá teniendo un poquito de todo lo bonito que despiertas en mí.</p>
+
+  <p>Gracias por existir tal y como existes. Gracias por permitirme conocer tu mundo, por compartir conmigo tu tiempo, tu cariño, tus risas y tantas partes de tu vida. Gracias por cada abrazo, cada mirada y cada momento en el que, quizás sin darte cuenta, hiciste inmensamente feliz a este hombre que hoy te escribe.</p>
+
+  <p>De todas las coincidencias que pudieron ocurrir en mi vida, encontrarte es una de las que más agradezco.</p>
+
+  <p>Y si pudiera pedirle algo al futuro, le pediría tiempo. Mucho tiempo contigo. Tiempo para conocerte mejor, para hacerte feliz, para cumplir nuestros sueños, para abrazarte sin mirar el reloj y para seguir descubriendo todas las razones por las que me encanta tenerte a mi lado.</p>
+
+  <p>No sé cuántas páginas tendrá nuestra historia, mi amor. Pero qué ilusión tan grande me hace pensar que, después de todo lo bonito que ya hemos vivido, todavía estamos escribiendo las primeras.</p>
+
+  <p><strong>Te quiero muchísimo, mi amor.</strong></p>
+
+  <p>Porque si algo deseo de corazón, es que cuando pienses en nosotros, sonrías con la misma felicidad con la que yo sonrío cuando pienso en ti.</p>
+
+  <p>Con todo mi cariño, con toda mi ilusión y con las ganas inmensas de seguir escribiendo esta historia contigo.</p>
+
+  <div class="signature">
+    Tu Carlos,<br><br>
+    El que te mira y todavía piensa en la suerte tan bonita que tuvo de encontrarte. ♡
+  </div>
+
+</article>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ÁBRELA CUANDO… (los textos se editan en js/app.js → CONFIG.openWhen)
+    ========================================== -->
+    <section id="openwhen">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>09 · Correspondencia</b><span>p. 38</span></div>
+        <div class="section-head center reveal">
+          <div class="eyebrow">para cuando las necesites</div>
+          <h2 class="title">Ábrela <span>cuando…</span></h2>
+          <p class="subtitle">Cartas pequeñas para momentos distintos. Abre solo la que necesites en ese momento.</p>
+        </div>
+        <div class="ow-grid" id="owGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         MACHU PICCHU (cuenta regresiva)
+    ========================================== -->
+    <section id="trip">
+      <div class="flight-card reveal">
+        <div class="folio" aria-hidden="true"><b>10 · Reportaje</b><span>p. 42</span></div>
+        <div class="glow-top" aria-hidden="true"></div>
+        <div class="pill-badge">Nuestro primer viaje juntos</div>
+        <h2 class="flight-title">Nuestro camino a Machu Picchu</h2>
+
+        <div class="flight-message">
+
+  <p>Mi amor, no sabes la ilusión tan inmensa que siento cada vez que pienso en nuestro primer viaje juntos. Imaginar que muy pronto estaremos recorriendo lugares que todavía no conocemos, caminando de la mano por las calles de Cusco y contemplando juntos la inmensidad de Machu Picchu despierta en mí una felicidad que difícilmente podría explicar con palabras.</p>
+
+  <p>Me emociona imaginar tu expresión al descubrir aquellos paisajes, verte sonreír frente a las montañas, abrazarte cuando sintamos el frío y detenernos por un instante a contemplar todo lo que tendremos delante. Aunque, seguramente, en medio de tanta belleza, terminaré haciendo lo que tantas veces hago cuando estoy contigo: dejar de mirar lo que me rodea para quedarme mirándote a ti.</p>
+
+  <p>Quiero disfrutar cada segundo de esta aventura, desde la emoción de subir juntos al avión hasta el cansancio de regresar después de un día lleno de experiencias. Quiero guardar nuestras risas, nuestras ocurrencias, las fotografías improvisadas y hasta esos pequeños momentos que no estaban en nuestros planes, pero que seguramente terminarán siendo nuestros recuerdos favoritos.</p>
+
+  <p>Me parece maravilloso pensar que, durante tantos años, recorrimos caminos diferentes sin imaginar que algún día estaríamos preparando nuestras maletas para descubrir juntos una parte del mundo. Y hoy, entre todos los lugares que podría conocer y todas las experiencias que podría vivir, tengo la inmensa fortuna de compartir esta aventura contigo.</p>
+
+  <p>Quizás dentro de muchos años volvamos a mirar las fotografías de este viaje. Tal vez hayamos conocido muchos otros lugares y tengamos innumerables historias que contar, pero siempre habrá algo profundamente especial en estas imágenes: serán el recuerdo de aquella primera vez en que decidimos descubrir un pedacito del mundo juntos.</p>
+
+  <p>Gracias por ser mi compañera de aventuras, por compartir conmigo esta ilusión y por hacer que cada nuevo sueño tenga un significado todavía más bonito. Te quiero muchísimo, mi amor, y deseo de corazón que este sea solamente el primero de todos esos viajes que algún día recordaremos abrazados, sonriendo y agradeciendo haberlos vivido juntos.</p>
+
+  <p class="highlight-quote">Vamos a conocer una de las siete maravillas del mundo, pero mientras contemple aquellas montañas, sé que habrá un instante en el que dejaré de mirar el paisaje, tomaré tu mano y pensaré que la verdadera maravilla de mi viaje fue tener la suerte de vivirlo contigo. ♡</p>
+
+</div>
+        <!-- Pase de abordar: el talón guarda la carta que se abre el día del viaje.
+             Ciudades, fecha y textos se editan en js/app.js → CONFIG -->
+        <div class="ticket" id="ticket">
+          <div class="ticket-main">
+            <div class="ticket-head">
+              <span class="ticket-airline">Aerolínea Nosotros ♡</span>
+              <span class="ticket-kind">Pase de abordar</span>
+            </div>
+
+            <div class="ticket-route">
+              <div class="t-city"><b id="tFromCode">LIM</b><small id="tFromCity">Lima</small></div>
+              <div class="t-path" aria-hidden="true"><span class="t-line"></span><span class="t-plane">✈</span></div>
+              <div class="t-city t-city-to"><b id="tToCode">CUZ</b><small id="tToCity">Cusco</small></div>
+            </div>
+
+            <dl class="ticket-fields">
+              <div><dt>Pasajeros</dt><dd>Carlos &amp; Jeanet</dd></div>
+              <div><dt>Fecha</dt><dd id="tDate">4 dic 2026</dd></div>
+
+              <div><dt>Destino final</dt><dd>Machu Picchu</dd></div>
+            </dl>
+
+            <p class="ticket-cd-label" id="cdLabel">Embarque en</p>
+            <div id="flight-countdown" class="countdown-grid">
+              <div class="cd-box"><span id="cd-days" class="cd-num">00</span><span class="cd-label">Días</span></div>
+              <div class="cd-box"><span id="cd-hours" class="cd-num">00</span><span class="cd-label">Horas</span></div>
+              <div class="cd-box"><span id="cd-minutes" class="cd-num">00</span><span class="cd-label">Min.</span></div>
+              <div class="cd-box"><span id="cd-seconds" class="cd-num">00</span><span class="cd-label">Seg.</span></div>
+            </div>
+          </div>
+
+          <div class="ticket-stub">
+            <div class="stub-lock" id="stubLock" aria-hidden="true">🔒</div>
+            <p class="stub-kicker">Carta para el día del viaje</p>
+            <p class="stub-note" id="stubNote">Se abre el día del viaje</p>
+            <button class="btn stub-btn" id="tripLetterBtn" type="button" hidden>Abrir carta ✈️</button>
+            <div class="barcode" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <figure class="flight-img-wrapper" data-lightbox="trip">
+          <img src="img/Machu_Picchu.jpg" alt="Nuestro viaje a Machu Picchu" loading="lazy" decoding="async">
+        </figure>
+
+        <div class="trip-list">
+          <h3 class="trip-list-title">Lo que quiero vivir contigo allá</h3>
+          <p class="trip-list-sub">Lo iremos marcando cuando lo vivamos.</p>
+          <div class="trip-progress"><span id="tripBar"></span></div>
+          <div class="trip-items" id="tripItems"></div>
+        </div>
+
+        <svg class="mountains" viewBox="0 0 900 160" preserveAspectRatio="none" aria-hidden="true">
+          <path class="m-far" d="M0 160 L0 95 L90 60 L170 92 L260 38 L340 80 L420 30 L500 78 L590 44 L680 88 L760 52 L840 84 L900 66 L900 160 Z"/>
+          <path class="m-near" d="M0 160 L0 120 L110 88 L200 118 L300 76 L390 112 L470 90 L560 124 L650 84 L740 116 L820 96 L900 118 L900 160 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         10 SUEÑOS
+    ========================================== -->
+    <section id="dreams">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>11 · Pendientes</b><span>p. 48</span></div>
+        <div class="section-head center reveal">
+          <div class="eyebrow">lo que todavía nos falta</div>
+          <h2 class="title">10 cosas que quiero <span>vivir contigo</span></h2>
+          <p class="subtitle">Toca uno cuando lo cumplamos. Se queda guardado.</p>
+        </div>
+        <div class="dreams-progress reveal">
+          <div class="dp-bar"><span id="dreamsBar"></span></div>
+          <p id="dreamsCount">0 de 10 cumplidos</p>
+        </div>
+        <div class="dreams" id="dreamsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CÁPSULA DEL TIEMPO (fechas y textos en js/app.js → CONFIG.capsules)
+    ========================================== -->
+    <!-- Cápsula del tiempo desactivada temporalmente.
+    <section id="capsule">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>12 · Próximo número</b><span>p. 52</span></div>
+        <div class="section-head center reveal">
+          <div class="eyebrow">guardado para el futuro</div>
+          <h2 class="title">Cápsula <span>del tiempo</span></h2>
+          <p class="subtitle">Guardé algo para el futuro. Solo se podrá abrir en su fecha, ni un día antes.</p>
+        </div>
+        <div class="capsules" id="capsules"></div>
+      </div>
+    </section>
+    -->
+
+    <!-- ==========================================
+         SORPRESA CON PALABRA SECRETA
+    ========================================== -->
+    <section id="secret">
+      <div class="container">
+        <div class="folio" aria-hidden="true"><b>13 · Página oculta</b><span>p. 54</span></div>
+        <div class="secret-box reveal" id="secretBox">
+          <div class="lock" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <path class="shackle" d="M20 30 V20 a12 12 0 0 1 24 0 V30" />
+              <rect x="12" y="29" width="40" height="28" rx="8" />
+              <circle cx="32" cy="41" r="3.5" />
+              <path d="M32 44 v5" />
+            </svg>
+          </div>
+          <div class="eyebrow">hay algo escondido</div>
+          <h2 class="title">Una pequeña <span>sorpresa</span></h2>
+          <p class="subtitle">Una palabra que solo nosotros conocemos abre este último mensaje.</p>
+
+          <form class="secret-form" id="secretForm" autocomplete="off">
+            <label class="sr-only" for="secretInput">Palabra secreta</label>
+            <input id="secretInput" type="password" placeholder="Escribe la palabra…" autocomplete="off">
+            <button class="btn" type="submit">Desbloquear ♡</button>
+          </form>
+          <p class="secret-hint" id="secretHint" aria-live="polite"></p>
+
+          <div class="secret-reveal" id="secretReveal" hidden>
+            <figure class="polaroid secret-photo" data-lightbox="secret">
+              <img src="img/IMG_3094.jpg" alt="La foto original de nuestro dibujo en cómic" loading="lazy" decoding="async">
+              <figcaption id="secretCaption"></figcaption>
+            </figure>
+            <p class="secret-msg" id="secretMsg"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         LA PREGUNTA
+    ========================================== -->
+    <section id="proposal">
+      <div class="container center">
+        <div class="folio" aria-hidden="true"><b>14 · Contraportada</b><span>p. 56</span></div>
+        <div class="eyebrow reveal">y ahora, una pregunta</div>
+        <h2 class="question reveal">¿Quieres seguir escribiendo <span>esta historia conmigo?</span></h2>
+        <div class="actions reveal" id="actions">
+          <button class="yes" id="yes">Sí, quiero ♡</button>
+          <button class="no" id="no">Déjame pensarlo…</button>
+        </div>
+        <div class="final" id="final" aria-live="polite">
+          Entonces este no es el final.<br>Es el comienzo del capítulo que vamos a escribir juntos. ♡
+        </div>
+        <div class="back-foot" aria-hidden="true">
+          <div><p>Continuará…</p><small>Nº 2 · Enero 2027</small></div>
+          <span class="barcode-r" aria-hidden="true"><i></i><small>NOSOTROS</small></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lector de cartas (Ábrela cuando… y cápsula del tiempo) -->
+  <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <article class="reader-paper" id="readerPaper">
+      <button class="reader-close" id="readerClose" aria-label="Cerrar carta">✕</button>
+      <p class="reader-kicker" id="readerKicker"></p>
+      <h3 class="reader-title" id="readerTitle"></h3>
+      <div class="reader-body" id="readerBody"></div>
+      <div class="reader-sign" id="readerSign"></div>
+    </article>
+  </div>
+
+  <!-- Visor de fotos -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Cerrar">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Foto siguiente">›</button>
+    <p class="lb-count" id="lbCount"></p>
+  </div>
+
+  <div id="confetti" aria-hidden="true"></div>
+  <footer>Nosotros · Edición Nº 1 · Impreso con amor, para ti ♡</footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/revista.js"></script>
+</body>
+</html>

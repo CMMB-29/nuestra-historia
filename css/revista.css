@@ -1,0 +1,763 @@
+/* =========================================================
+   NOSOTROS — Edición Nº 1
+   Capa de diseño "revista" sobre la página original.
+   Todo lo que hace la página se mantiene; aquí solo cambia cómo se ve.
+   Noche: edición nocturna (tinta crema sobre el cielo vivo).
+   Día: papel crema y tinta negra sobre el cielo de día.
+   Un solo color de acento: el amarillo de sus girasoles.
+   ========================================================= */
+
+:root {
+  --display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --script: 'Caveat', 'Snell Roundhand', cursive;
+  --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --sun: #f4b400;
+  --sun-soft: #ffd54a;
+  --sun-ink: #b98200;
+
+  --bg: #0d0c0b;
+  --bg2: #161412;
+  --panel: rgba(241, 236, 226, 0.045);
+  --panel2: rgba(241, 236, 226, 0.085);
+  --surface: rgba(13, 12, 11, 0.84);
+  --text: #f1ece2;
+  --soft: #ddd5c8;
+  --muted: #a1988c;
+  --gold: #f4b400;
+  --gold-2: #ffd54a;
+  --rose: #ffd54a;
+  --on-accent: #161311;
+  --star-core: #ffffff;
+  --line: rgba(241, 236, 226, 0.16);
+  --rule: rgba(241, 236, 226, 0.16);
+  --rule-strong: rgba(241, 236, 226, 0.85);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.35);
+  --paper: #f1ece2;
+  --paper-3: #f7f3ea;
+  --ink: #161311;
+  --ink-2: #4a443e;
+  --env: #1c1a17;
+  --env-2: #26231f;
+  --card: rgba(16, 14, 13, 0.72);
+
+  --r-sm: 2px;
+  --r-md: 2px;
+  --r-lg: 3px;
+  --r-xl: 4px;
+  --r-pill: 0px;
+
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+body.light {
+  --bg: #f1ece2;
+  --bg2: #e7e0d2;
+  --panel: rgba(247, 243, 234, 0.82);
+  --panel2: rgba(247, 243, 234, 0.94);
+  --surface: rgba(247, 243, 234, 0.92);
+  --text: #161311;
+  --soft: #2f2925;
+  --muted: #6f675e;
+  --gold: #b98200;
+  --gold-2: #d39b00;
+  --rose: #b98200;
+  --on-accent: #161311;
+  --star-core: #b98200;
+  --line: rgba(22, 19, 17, 0.18);
+  --rule: rgba(22, 19, 17, 0.18);
+  --rule-strong: #161311;
+  --shadow: 0 22px 50px rgba(60, 45, 30, 0.16);
+  --shadow-sm: 0 8px 20px rgba(60, 45, 30, 0.12);
+  --env: #e9dfcf;
+  --env-2: #f2eadd;
+  --card: rgba(247, 243, 234, 0.9);
+}
+
+body {
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  --gold-a08: color-mix(in srgb, var(--sun) 8%, transparent);
+  --gold-a15: color-mix(in srgb, var(--sun) 15%, transparent);
+  --gold-a30: color-mix(in srgb, var(--sun) 30%, transparent);
+  --gold-a50: color-mix(in srgb, var(--sun) 50%, transparent);
+  --gold-a70: color-mix(in srgb, var(--sun) 70%, transparent);
+  --rose-a35: color-mix(in srgb, var(--sun) 35%, transparent);
+}
+::selection { background: var(--sun); color: var(--ink); }
+
+/* ---------- el cielo vivo, en tono de edición nocturna ---------- */
+#sky, #skyLayers, #skyHills { filter: saturate(0.32) brightness(0.92) contrast(1.05); }
+body.light #sky, body.light #skyLayers, body.light #skyHills { filter: none; }
+#daySky { filter: saturate(0.78) sepia(0.12); }
+/* grano de papel sobre toda la página */
+body::after { content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none; background: var(--grain); opacity: .55; mix-blend-mode: overlay; }
+body.light::after { mix-blend-mode: multiply; opacity: .5; }
+
+/* ---------- piezas comunes de la revista ---------- */
+.folio { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 12px; margin-bottom: 34px; border-bottom: 1px solid var(--rule); font: 500 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-align: left; }
+.folio b { font-weight: 500; color: var(--text); }
+.tag { display: inline-block; background: var(--sun); color: var(--ink); font: 500 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; padding: 6px 8px; transform: rotate(-2deg); }
+.barcode-r { display: inline-block; background: #fff; padding: 7px 9px 5px; text-align: center; }
+.barcode-r i { display: block; width: 92px; height: 34px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px, #111 8px 11px, transparent 11px 12px, #111 12px 13px, transparent 13px 16px); }
+.barcode-r small { display: block; font: 500 8.5px var(--mono); letter-spacing: .2em; color: #161311; margin-top: 3px; }
+
+.eyebrow, .kicker { display: inline-flex !important; align-items: center; gap: 10px; font: 500 11px/1.3 var(--mono) !important; letter-spacing: .2em !important; text-transform: uppercase !important; color: var(--muted) !important; font-style: normal !important; margin-bottom: 16px; }
+.eyebrow::before { content: ""; width: 10px; height: 10px; background: var(--sun); flex: none; }
+.title, .question { font-family: var(--display) !important; font-weight: 400 !important; font-size: clamp(50px, 13.6vw, 112px) !important; line-height: .92 !important; letter-spacing: -.025em !important; color: var(--text) !important; text-shadow: none !important; }
+.title span, .question span { font-style: italic; background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--sun) !important; }
+body.light .title span, body.light .question span { color: var(--text) !important; background: linear-gradient(transparent 62%, var(--sun) 62% 90%, transparent 90%) !important; padding: 0 .04em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.subtitle { font: 400 16.5px/1.55 var(--body) !important; color: var(--soft) !important; max-width: 44ch; }
+.section-head, .section-head.center { text-align: left !important; }
+.section-head .subtitle, .section-head.center .subtitle { margin-left: 0 !important; margin-right: auto !important; }
+.container { position: relative; }
+
+.btn { font: 500 11px/1 var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase !important; border-radius: 0 !important; background: var(--sun) !important; color: var(--ink) !important; border: 0 !important; box-shadow: none !important; padding: 15px 20px !important; }
+.btn::before, .btn::after { display: none !important; }
+
+/* barra de progreso y botones de arriba */
+#progress span { background: var(--sun) !important; box-shadow: none !important; }
+header .icon { border-radius: 0 !important; background: var(--card) !important; border: 1px solid var(--rule) !important; color: var(--text) !important; font-family: var(--mono); box-shadow: none !important; backdrop-filter: blur(6px); }
+header .icon svg path { stroke: var(--text) !important; }
+
+/* =========================================================
+   0 · BIENVENIDA
+   ========================================================= */
+#intro { background: #0e0c0b !important; color: #f4efe6; overflow: hidden; }
+.intro-photo { position: absolute; inset: -30px; background: url(../img/Rec_Restaurante/foto_9x16.jpg) 50% 100% / cover no-repeat; filter: blur(7px) grayscale(1) sepia(.35) brightness(.5) contrast(1.15); transform: scale(1.04); animation: introPhoto 7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes introPhoto { from { transform: scale(1.2); opacity: 0; } 25% { opacity: 1; } to { transform: scale(1.04); opacity: 1; } }
+#intro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(14,12,11,.55), transparent 35%, transparent 55%, rgba(14,12,11,.85)), var(--grain); pointer-events: none; }
+.intro-top { position: absolute; z-index: 2; top: calc(26px + var(--safe-top)); left: 24px; right: 24px; display: flex; justify-content: space-between; font: 500 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: rgba(244,239,230,.75); }
+.intro-rings { display: none !important; }
+#intro .intro-inner { position: absolute !important; z-index: 2; inset: auto 24px calc(34px + var(--safe-bottom)) 24px !important; max-width: 560px; text-align: left !important; display: block !important; padding: 0 !important; margin: 0 !important; transform: none; }
+#intro .kicker { color: var(--sun) !important; margin-bottom: 18px; }
+#intro .kicker::before { display: none; }
+#intro h1 { font: 400 clamp(46px, 12.5vw, 92px)/.95 var(--display) !important; letter-spacing: -.02em; color: #f4efe6 !important; text-align: left !important; }
+#intro .intro-text { margin: 18px 0 0 !important; font: 400 16px/1.6 var(--body) !important; color: rgba(244,239,230,.78) !important; max-width: 34ch; text-align: left !important; }
+.intro-foot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 34px; }
+.intro-foot small { font: 500 10px/1.6 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(244,239,230,.6); }
+#open.seal-open { position: relative; width: 132px !important; height: 132px !important; border-radius: 50% !important; padding: 0 !important; display: grid !important; place-items: center; background: var(--sun) !important; box-shadow: 0 18px 40px rgba(0,0,0,.45) !important; }
+#open.seal-open svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: sealSpin 16s linear infinite; }
+#open.seal-open svg text { font: 500 10.2px var(--mono); letter-spacing: .19em; fill: var(--ink); text-transform: none; }
+#open.seal-open > span { font: italic 400 34px/1 var(--display); color: var(--ink); letter-spacing: 0; text-transform: none; }
+#open.seal-open::after { content: "" !important; display: block !important; position: absolute; inset: -6px; border: 1.5px solid var(--sun); border-radius: 50%; animation: sealRing 2.4s ease-out infinite 2s; opacity: 0; background: none; }
+@keyframes sealSpin { to { transform: rotate(360deg); } }
+@keyframes sealRing { from { transform: scale(1); opacity: .9; } to { transform: scale(1.45); opacity: 0; } }
+body.light #intro { background: #0e0c0b !important; }
+
+/* =========================================================
+   1 · PORTADA (hero)
+   ========================================================= */
+#hero { text-align: left; }
+#hero .orbit { display: none !important; }
+.cover-top { position: absolute; z-index: 3; top: calc(16px + var(--safe-top)); left: 18px; right: 108px; display: flex; justify-content: space-between; gap: 8px; font: 500 9.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1.5px solid var(--text); color: var(--text); }
+.mast { position: absolute; z-index: 3; top: calc(38px + var(--safe-top)); left: 14px; right: 0; font: 400 25.6vw/.78 var(--display); letter-spacing: -.035em; text-transform: uppercase; white-space: nowrap; color: var(--text); pointer-events: none; }
+#hero .hero-content { text-align: left !important; align-items: flex-start !important; width: 100%; padding: 0 18px !important; margin-top: 10vh; }
+#hero .hero-content .eyebrow { margin-bottom: 6px; }
+#hero .names { font-family: var(--display) !important; font-style: italic; font-weight: 400 !important; font-size: clamp(40px, 11.5vw, 84px) !important; letter-spacing: -.02em; justify-content: flex-start !important; text-shadow: none !important; color: var(--text) !important; }
+#hero .names .name { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--text) !important; }
+#hero .names .amp { font-style: normal; color: var(--sun) !important; -webkit-text-fill-color: var(--sun) !important; font-family: var(--display) !important; }
+#hero .since { font: 500 10.5px/1.5 var(--mono) !important; letter-spacing: .14em !important; text-transform: uppercase; color: var(--soft) !important; text-align: left !important; }
+#hero .counter { justify-content: flex-start !important; gap: 0 !important; margin-top: 16px !important; border-top: 1.5px solid var(--text); border-bottom: 1px solid var(--rule); }
+#hero .counter .unit { background: none !important; border: 0 !important; border-right: 1px solid var(--rule) !important; border-radius: 0 !important; box-shadow: none !important; padding: 10px 14px 8px 0 !important; margin-right: 14px; min-width: 0 !important; backdrop-filter: none !important; }
+#hero .counter .unit:last-child { border-right: 0 !important; }
+#hero .counter .num { font: 400 46px/.9 var(--display) !important; color: var(--text) !important; letter-spacing: -.02em; -webkit-text-fill-color: currentColor !important; background: none !important; }
+#hero .counter .unit:first-child .num { color: var(--sun) !important; }
+#hero .counter .label { font: 500 9.5px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: var(--muted) !important; }
+#hero .counter-phrase { font: italic 400 20px/1.3 var(--display) !important; color: var(--soft) !important; text-align: left !important; }
+#hero .counter-phrase b { color: var(--sun); font-weight: 400; }
+#hero .hero-eyes img { filter: grayscale(1) contrast(1.1) !important; }
+.cover-foot { position: absolute; z-index: 4; left: 18px; right: 18px; bottom: calc(20px + var(--safe-bottom)); display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; pointer-events: none; }
+.cover-excl { max-width: 190px; }
+.cover-excl p { font: 400 21px/1.05 var(--display); margin-top: 8px; color: #f4efe6; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+body.light .cover-excl p { color: #161311; text-shadow: 0 1px 12px rgba(255,255,255,.7); }
+#hero .scroll { display: none !important; }
+
+/* =========================================================
+   2 · ÍNDICE
+   ========================================================= */
+#indice { position: relative; padding: 30px 0 70px; }
+#indice .toc { list-style: none; padding: 0; margin-top: 30px; border-top: 1.5px solid var(--text); }
+#indice .toc a { display: grid; grid-template-columns: 46px 1fr auto; align-items: baseline; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--rule); color: var(--text); text-decoration: none; }
+#indice .toc .n { font: 400 30px/1 var(--display); }
+#indice .toc .t { font: 500 16px/1.25 var(--body); }
+#indice .toc .t small { display: block; font: 400 13px var(--body); color: var(--muted); margin-top: 2px; }
+#indice .toc .p { font: 500 11px var(--mono); color: var(--muted); }
+#indice .toc li:nth-child(4) .n, #indice .toc li:nth-child(10) .n { background: linear-gradient(transparent 52%, var(--sun) 52% 86%, transparent 86%); padding: 0 3px; justify-self: start; }
+body:not(.light) #indice .toc li:nth-child(4) .n, body:not(.light) #indice .toc li:nth-child(10) .n { color: var(--ink); background: var(--sun); }
+.toc-cover { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: end; margin-top: 26px; }
+.toc-cover img { width: 96px; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 100%; filter: grayscale(1) contrast(1.1); }
+.toc-cover p { font: italic 400 19px/1.25 var(--display); color: var(--text); }
+.toc-cover small { display: block; font: 500 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 8px; font-style: normal; }
+
+/* =========================================================
+   3 · ¿POR QUÉ TÚ? (tarjetas: resaltador por delante, razón por detrás)
+   ========================================================= */
+.reason-front { background: var(--sun) !important; border: 0 !important; border-radius: 2px 6px 3px 5px !important; box-shadow: none !important; color: var(--ink) !important; align-items: flex-start !important; justify-content: space-between !important; text-align: left !important; padding: 16px !important; }
+.reason-front::before, .reason-front::after { display: none !important; }
+.reason-heart { font: 500 11px var(--mono) !important; color: var(--ink) !important; opacity: .7; filter: none !important; text-shadow: none !important; animation: none !important; }
+.reason-num { font: italic 400 40px/1 var(--display) !important; color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; background: none !important; text-shadow: none !important; }
+.reason-hint { font: 500 9.5px var(--mono) !important; letter-spacing: .14em !important; text-transform: uppercase; color: var(--ink) !important; opacity: .75; }
+.reason-back { background: var(--card) !important; border: 1px solid var(--rule) !important; border-top: 1.5px solid var(--text) !important; border-radius: 0 !important; box-shadow: none !important; text-align: left !important; align-items: flex-start !important; padding: 16px !important; }
+.reason-text { font: 400 20px/1.2 var(--display) !important; color: var(--text) !important; text-align: left !important; }
+.reason-mini { color: var(--sun) !important; }
+.reasons-progress { font: 500 11px var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--muted) !important; border-top: 1.5px solid var(--text); padding-top: 14px; text-align: left !important; }
+.reasons-progress * { color: var(--sun); }
+
+/* =========================================================
+   4 · DOS CAMINOS
+   ========================================================= */
+.travel-map-card { background: var(--card) !important; border: 1px solid var(--rule) !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: blur(4px); }
+.travel-map-card::before, .travel-map-card::after { display: none !important; }
+.map-sea { fill: transparent !important; }
+.sea-a, .sea-b { stop-color: transparent !important; }
+.map-grid { stroke: var(--rule) !important; }
+.map-sea-label { fill: var(--muted) !important; font-family: var(--mono) !important; letter-spacing: .12em; font-size: 7px !important; text-transform: uppercase; }
+.map-land { fill: color-mix(in srgb, var(--text) 7%, transparent) !important; stroke: color-mix(in srgb, var(--text) 45%, transparent) !important; }
+.ve-a, .ve-b { stop-color: color-mix(in srgb, var(--text) 30%, transparent) !important; }
+.pe-a, .pe-b { stop-color: var(--sun) !important; }
+#route text { font-family: var(--mono) !important; }
+.journey-badge { font: 500 10px var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; background: none !important; border: 0 !important; color: var(--muted) !important; border-radius: 0 !important; }
+.story-steps { border-top: 1.5px solid var(--text); }
+.step { background: none !important; border: 0 !important; border-bottom: 1px solid var(--rule) !important; border-radius: 0 !important; box-shadow: none !important; padding: 18px 0 !important; display: grid !important; grid-template-columns: 104px 1fr; column-gap: 12px; backdrop-filter: none !important; }
+.step::before, .step::after { display: none !important; }
+.step b { grid-row: span 2; font: 400 46px/.9 var(--display) !important; letter-spacing: -.02em; color: var(--text) !important; }
+.step.active b { color: var(--sun) !important; }
+.step h3 { font: 600 16px/1.3 var(--body) !important; color: var(--text) !important; margin-bottom: 6px; }
+.step p { font-size: 14.5px !important; line-height: 1.55; color: var(--soft) !important; }
+.step p strong { background: var(--sun); color: var(--ink); padding: 0 3px; font-weight: 600; }
+
+/* =========================================================
+   5 · NUESTRA HISTORIA (ensayo fotográfico)
+   ========================================================= */
+#memories .timeline { counter-reset: fig; }
+.memory { counter-increment: fig; }
+.polaroid, .memory-media { background: none !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; }
+.polaroid::before, .polaroid::after { display: none !important; }
+.memory-media img, .polaroid img { filter: grayscale(1) contrast(1.08) !important; border-radius: 0 !important; }
+.memory-media figcaption, .polaroid figcaption { font: 500 10px/1.5 var(--mono) !important; letter-spacing: .12em !important; text-transform: uppercase; color: var(--muted) !important; text-align: left !important; padding: 9px 0 0 !important; background: none !important; }
+.memory-media figcaption::before { content: "Fig. 0" counter(fig) " — "; color: var(--text); }
+.memory-dot { background: var(--sun) !important; box-shadow: none !important; border-radius: 0 !important; border: 0 !important; }
+.timeline::before, .timeline::after { background: var(--rule) !important; }
+.memory-copy { background: none !important; border: 0 !important; box-shadow: none !important; text-align: left !important; }
+.memory-copy .date { font: 500 10.5px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: var(--sun) !important; }
+.memory-copy h3 { font: 400 36px/1 var(--display) !important; letter-spacing: -.01em; color: var(--text) !important; }
+.memory-copy p { font: 400 16.5px/1.65 var(--body) !important; color: var(--soft) !important; }
+.memory:first-child .memory-copy p::first-letter { float: left; font: 400 70px/.78 var(--display); color: var(--text); padding: 6px 8px 0 0; }
+
+/* =========================================================
+   6 · MOMENTOS JUNTOS (hoja de contactos)
+   ========================================================= */
+.moment-card { background: #050505 !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important; padding: 20px 6px 24px !important; position: relative; }
+.moment-card::before, .moment-card::after { content: "" !important; display: block !important; position: absolute; left: 6px; right: 6px; height: 7px; z-index: 2; background: repeating-linear-gradient(90deg, transparent 0 7px, #3a3631 7px 15px, transparent 15px 22px) !important; border: 0 !important; opacity: 1 !important; pointer-events: none; }
+.moment-card::before { top: 6px; } .moment-card::after { bottom: 7px; top: auto; }
+.moment-carousel { border-radius: 0 !important; }
+.moment-carousel img { filter: grayscale(1) contrast(1.1) brightness(.95); transition: filter .8s ease, opacity .8s ease, transform .8s ease; border-radius: 0 !important; }
+.moment-card:hover .moment-carousel img, .moment-card.open .moment-carousel img, .moment-card.active .moment-carousel img, .moment-card:focus-within .moment-carousel img { filter: none; }
+.moment-chip { font: 700 22px/1 var(--script) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--sun) !important; background: none !important; border: 0 !important; box-shadow: none !important; transform: rotate(-2deg); text-shadow: 0 2px 10px rgba(0,0,0,.8); backdrop-filter: none !important; }
+.moment-overlay { background: linear-gradient(to top, rgba(5,5,5,.96) 30%, rgba(5,5,5,.55)) !important; border-radius: 0 !important; }
+.moment-tag { font: 500 10px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: var(--ink) !important; background: var(--sun) !important; border-radius: 0 !important; padding: 5px 7px !important; border: 0 !important; }
+.moment-text { font: italic 400 20px/1.3 var(--display) !important; color: #f1ece2 !important; }
+.moment-more { font: 500 10px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; border-radius: 0 !important; border: 1.5px solid #f1ece2 !important; background: none !important; color: #f1ece2 !important; }
+
+/* =========================================================
+   7 · ÁLBUM (galería de museo)
+   ========================================================= */
+.cf-item { border-radius: 0 !important; background: var(--paper) !important; padding: 10px 10px 34px !important; box-shadow: 0 20px 40px rgba(0,0,0,.35) !important; }
+.cf-item img { border-radius: 0 !important; }
+.cf-item::after { content: attr(data-caption) " · técnica mixta, 2026"; position: absolute; left: 10px; right: 10px; bottom: 11px; font: 500 8.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #4a443e; text-align: left; }
+.cf-caption { font: italic 400 30px/1.1 var(--display) !important; color: var(--text) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.slider-controls .arrow { border-radius: 0 !important; background: none !important; border: 1.5px solid var(--text) !important; color: var(--text) !important; box-shadow: none !important; }
+.dots button, .dots span, .dots i { border-radius: 0 !important; }
+.cf-progress { border-radius: 0 !important; background: var(--rule) !important; }
+.cf-progress span { background: var(--sun) !important; border-radius: 0 !important; }
+
+/* =========================================================
+   8 · BANDA SONORA (Lado A / Lado B)
+   ========================================================= */
+.album-player .ap-panel, .album-player .liner { border-radius: 0 !important; box-shadow: none !important; }
+.ap-panel { background: var(--card) !important; border: 1px solid var(--rule) !important; backdrop-filter: blur(4px); }
+.np { --np-c1: var(--sun) !important; --np-c2: var(--sun-ink) !important; border-radius: 0 !important; background: none !important; border-bottom: 1.5px solid var(--text) !important; }
+.np-kicker { font: 500 10px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: var(--muted) !important; }
+.np-title { font: 400 28px/1 var(--display) !important; color: var(--text) !important; }
+.np-artist { font: 500 13px var(--body) !important; color: var(--soft) !important; }
+.np-line { stroke: var(--sun) !important; }
+.tracklist .side-label { list-style: none; display: flex; justify-content: space-between; align-items: baseline; font: 400 38px/1 var(--display); color: var(--text); padding: 18px 0 8px; border-bottom: 1.5px solid var(--text); }
+.tracklist .side-label small { font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.track { border-radius: 0 !important; border-bottom: 1px solid var(--rule) !important; background: none !important; }
+.track.active { background: color-mix(in srgb, var(--sun) 12%, transparent) !important; box-shadow: inset 4px 0 0 var(--sun) !important; }
+.tr-num { font: 500 11px var(--mono) !important; color: var(--muted) !important; }
+.tr-title { font: 400 21px/1.15 var(--display) !important; color: var(--text) !important; }
+.tr-artist { font: 500 12.5px var(--body) !important; color: var(--soft) !important; }
+.tr-eq i { background: var(--sun) !important; border-radius: 0 !important; }
+.liner { background: var(--paper-3) var(--grain) !important; color: #161311 !important; border: 0 !important; }
+.liner-kicker { font: 500 10px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: #6f675e !important; }
+.liner-title { font: 400 44px/.95 var(--display) !important; color: #161311 !important; }
+.liner-artist { font: 500 13px var(--body) !important; color: #4a443e !important; font-style: normal !important; }
+.liner-body p { font: 400 18px/1.6 var(--display) !important; color: #2a2522 !important; }
+.liner-body p strong { background: linear-gradient(transparent 55%, var(--sun) 55% 90%, transparent 90%); font-weight: 400; }
+.liner-sign { font: 700 34px/1 var(--script) !important; color: #161311 !important; transform: rotate(-3deg); }
+.vinyl { border-radius: 50% !important; }
+
+/* =========================================================
+   9 · MAPA DEL CIELO (constelación)
+   ========================================================= */
+.constellation { border-radius: 0 !important; border: 1px solid var(--rule) !important; background: none !important; box-shadow: none !important; }
+.constellation::before { content: "Carta celeste · Lima, 25 ene 2026 · 12°03′S 77°02′O"; position: absolute; left: 12px; top: 10px; z-index: 2; font: 500 8.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.star-message { background: none !important; border: 0 !important; border-top: 1.5px solid var(--text) !important; border-radius: 0 !important; box-shadow: none !important; text-align: left !important; padding: 16px 0 0 !important; backdrop-filter: none !important; }
+#starText { font: italic 400 22px/1.3 var(--display) !important; color: var(--text) !important; }
+#starCount { font: 500 10.5px var(--mono) !important; letter-spacing: .14em !important; text-transform: uppercase; color: var(--sun) !important; }
+
+/* =========================================================
+   10 · CARTA DEL EDITOR
+   ========================================================= */
+.env-hint { font: 500 10.5px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: var(--muted) !important; font-style: normal !important; }
+#envelope .seal, .envelope .seal { background: var(--sun) !important; box-shadow: 0 8px 20px rgba(0,0,0,.35) !important; border: 0 !important; }
+#envelope .seal span { color: var(--ink) !important; font-family: var(--display) !important; font-style: italic; }
+.env-peek span { font: 700 26px var(--script) !important; color: #161311 !important; }
+.letter { background: var(--paper-3) var(--grain) !important; color: #2a2522 !important; border-radius: 0 !important; box-shadow: 0 30px 60px rgba(0,0,0,.35) !important; border: 0 !important; }
+.letter::before, .letter::after { display: none !important; }
+.letter p { font: 400 19px/1.62 var(--display) !important; color: #2a2522 !important; }
+.letter-greeting { font: italic 400 26px var(--display) !important; color: #161311 !important; }
+.letter p:nth-of-type(2)::first-letter { float: left; font: 400 84px/.78 var(--display); padding: 6px 10px 0 0; color: #161311; }
+.signature { font: 700 38px/1 var(--script) !important; color: #161311 !important; transform: rotate(-3deg); display: inline-block; position: relative; z-index: 0; }
+.signature::after { content: ""; position: absolute; left: -6px; right: -10px; bottom: 2px; height: 12px; background: var(--sun); opacity: .55; z-index: -1; transform: rotate(1deg); }
+
+/* =========================================================
+   11 · CORRESPONDENCIA (Ábrela cuando…)
+   ========================================================= */
+.ow-card { background: var(--paper) var(--grain) !important; color: #161311 !important; border-radius: 0 !important; border: 0 !important; box-shadow: 0 14px 30px rgba(0,0,0,.28) !important; text-align: left !important; align-items: flex-start !important; overflow: hidden; }
+.ow-card::before { content: "" !important; display: block !important; position: absolute !important; inset: 0 !important; background: linear-gradient(to bottom right, transparent 49.6%, rgba(22,19,17,.12) 50%, transparent 50.4%), linear-gradient(to bottom left, transparent 49.6%, rgba(22,19,17,.12) 50%, transparent 50.4%) !important; background-size: 100% 60% !important; background-repeat: no-repeat !important; opacity: 1 !important; border: 0 !important; }
+.ow-card::after { display: none !important; }
+.ow-seal { width: 44px !important; height: 52px !important; border-radius: 0 !important; background: #fff !important; border: 2px dashed #b9ae9c !important; box-shadow: none !important; display: grid !important; place-items: center; position: absolute !important; right: 10px; top: 10px; left: auto !important; transform: rotate(4deg) !important; font-size: 22px !important; }
+.ow-label { font: 500 9.5px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: #6f675e !important; }
+.ow-when { font: italic 400 25px/1.05 var(--display) !important; color: #161311 !important; -webkit-text-fill-color: #161311 !important; background: none !important; }
+.ow-read { font: 500 9px var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--sun-ink) !important; border: 2px solid var(--sun-ink) !important; border-radius: 50% !important; background: none !important; transform: rotate(-14deg) !important; padding: 10px 6px !important; }
+.reader-paper { background: var(--paper-3) var(--grain) !important; color: #2a2522 !important; border-radius: 0 !important; border: 0 !important; }
+.reader-kicker { font: 500 10px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: #6f675e !important; }
+.reader-title { font: italic 400 40px/1 var(--display) !important; color: #161311 !important; }
+.reader-body p { font: 400 19px/1.6 var(--display) !important; color: #2a2522 !important; }
+.reader-sign { font: 700 34px/1 var(--script) !important; color: #161311 !important; }
+.reader-close { border-radius: 0 !important; border: 1.5px solid #161311 !important; background: none !important; color: #161311 !important; }
+
+/* =========================================================
+   12 · DESTINO: MACHU PICCHU
+   ========================================================= */
+.flight-card { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; text-align: left !important; backdrop-filter: none !important; }
+.flight-card .glow-top { display: none !important; }
+.pill-badge { display: inline-flex !important; align-items: center; gap: 10px; font: 500 11px var(--mono) !important; letter-spacing: .2em !important; text-transform: uppercase; color: var(--muted) !important; background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+.pill-badge::before { content: ""; width: 10px; height: 10px; background: var(--sun); }
+.flight-title { font: 400 clamp(52px, 14vw, 112px)/.9 var(--display) !important; letter-spacing: -.025em; color: var(--text) !important; text-align: left !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.flight-message p { font: 400 17px/1.65 var(--body) !important; color: var(--soft) !important; text-align: left !important; }
+.highlight-quote { font: italic 400 30px/1.1 var(--display) !important; color: var(--text) !important; border-top: 1.5px solid var(--text); border-bottom: 1px solid var(--rule); padding: 18px 0 !important; text-align: left !important; background: none !important; }
+.ticket { border-radius: 0 !important; box-shadow: none !important; background: var(--paper-3) !important; color: #161311 !important; border: 1.5px solid #161311 !important; }
+.ticket::before, .ticket::after { display: none !important; }
+.ticket-main, .ticket-stub { background: none !important; border-radius: 0 !important; }
+.ticket-head { border-bottom: 1.5px solid #161311 !important; font-family: var(--mono) !important; }
+.ticket-airline, .ticket-kind { font: 500 10px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: #161311 !important; font-style: normal !important; }
+.t-city b { font: 400 58px/.85 var(--display) !important; color: #161311 !important; }
+.t-city-to b { font-style: italic !important; }
+.t-city small, .ticket-fields dt { font: 500 9.5px var(--mono) !important; letter-spacing: .14em !important; text-transform: uppercase; color: #6f675e !important; }
+.ticket-fields dd { font: 500 15px var(--body) !important; color: #161311 !important; }
+.ticket-fields > div { border-color: #161311 !important; }
+.t-line { background: none !important; border-top: 1.5px dashed #161311 !important; }
+.t-plane { color: #161311 !important; }
+.ticket-cd-label { font: 500 10px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: #161311 !important; }
+.countdown-grid { background: var(--sun) !important; border-radius: 0 !important; gap: 0 !important; padding: 10px 6px !important; }
+.cd-box { background: none !important; border: 0 !important; border-right: 1px solid rgba(22,19,17,.25) !important; border-radius: 0 !important; box-shadow: none !important; }
+.cd-box:last-child { border-right: 0 !important; }
+.cd-num { font: 400 44px/.9 var(--display) !important; color: #161311 !important; -webkit-text-fill-color: #161311 !important; background: none !important; }
+.cd-label { font: 500 9px var(--mono) !important; letter-spacing: .14em !important; text-transform: uppercase; color: #161311 !important; }
+.ticket-stub { border-top: 2px dashed #161311 !important; border-left: 0 !important; }
+.stub-kicker { font: italic 400 20px/1.2 var(--display) !important; color: #161311 !important; }
+.stub-note { font: 500 9.5px var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; color: #6f675e !important; }
+.ticket-stub .barcode { filter: grayscale(1) contrast(2); }
+.flight-img-wrapper { border-radius: 0 !important; box-shadow: none !important; }
+.flight-img-wrapper img { border-radius: 0 !important; }
+.flight-img-wrapper::after { content: "Fig. — Machu Picchu, destino final"; display: block; font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 9px; }
+.trip-list-title { font: 400 38px/1 var(--display) !important; color: var(--text) !important; text-align: left !important; }
+.trip-list-sub { font: 500 10.5px var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--muted) !important; text-align: left !important; }
+.trip-progress, .dp-bar { border-radius: 0 !important; background: var(--rule) !important; height: 4px !important; }
+.trip-progress span, .dp-bar span { background: var(--sun) !important; border-radius: 0 !important; box-shadow: none !important; }
+.trip-item, .dream { background: none !important; border: 0 !important; border-bottom: 1px solid var(--rule) !important; border-radius: 0 !important; box-shadow: none !important; text-align: left !important; backdrop-filter: none !important; }
+.trip-item::before, .trip-item::after, .dream::before, .dream::after { display: none !important; }
+.trip-check { width: 26px !important; height: 26px !important; border-radius: 0 !important; border: 1.5px solid var(--text) !important; background: none !important; color: transparent !important; position: relative; box-shadow: none !important; }
+.trip-item[aria-pressed="true"] .trip-check, .trip-item.done .trip-check { color: var(--sun) !important; font: 700 34px/0 var(--script) !important; }
+.trip-text, .dream-text { font: 400 19px/1.3 var(--display) !important; color: var(--text) !important; }
+.trip-item[aria-pressed="true"] .trip-text, .dream[aria-pressed="true"] .dream-text { background: linear-gradient(transparent 50%, rgba(244,180,0,.5) 50% 88%, transparent 88%); text-decoration: line-through; text-decoration-thickness: 1.5px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.mountains .m-far { fill: color-mix(in srgb, var(--text) 10%, transparent) !important; }
+.mountains .m-near { fill: color-mix(in srgb, var(--text) 18%, transparent) !important; }
+
+/* =========================================================
+   13 · PENDIENTES (10 sueños)
+   ========================================================= */
+.dreams-progress p, #dreamsCount { font: 500 11px var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--muted) !important; text-align: left !important; }
+.dream-num { font: 400 30px/1 var(--display) !important; color: var(--text) !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; width: auto !important; min-width: 34px; }
+.dream[aria-pressed="true"] .dream-num { color: var(--ink) !important; background: var(--sun) !important; padding: 0 4px; }
+
+/* =========================================================
+   14 · PRÓXIMO NÚMERO (cápsula del tiempo)
+   ========================================================= */
+.capsule { background: var(--card) !important; border: 1px solid var(--rule) !important; border-top: 1.5px solid var(--text) !important; border-radius: 0 !important; box-shadow: none !important; text-align: left !important; backdrop-filter: blur(4px); }
+.capsule::before, .capsule::after { display: none !important; }
+.capsule::before { content: "Avance · Edición Nº 2" !important; display: block !important; position: static !important; font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); background: var(--sun); padding: 5px 8px; width: max-content; margin-bottom: 14px; inset: auto !important; opacity: 1 !important; transform: rotate(-2deg) !important; border-radius: 0 !important; }
+.capsule-orb { border-radius: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; margin: 0 0 6px !important; }
+.capsule-orb::before, .capsule-orb::after { display: none !important; }
+.hg-frame, .hg-glass { stroke: var(--text) !important; }
+.hg-top, .hg-bottom { fill: var(--sun) !important; }
+.hg-stream { stroke: var(--sun) !important; }
+.capsule-title { font: 400 40px/1 var(--display) !important; color: var(--text) !important; text-align: left !important; }
+.capsule-date { font: 500 10.5px var(--mono) !important; letter-spacing: .14em !important; text-transform: uppercase; color: var(--sun) !important; text-align: left !important; }
+.capsule-cd { justify-content: flex-start !important; gap: 0 !important; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.capsule-cd > div { background: none !important; border: 0 !important; border-right: 1px solid var(--rule) !important; border-radius: 0 !important; box-shadow: none !important; padding: 8px 14px 6px 0 !important; margin-right: 14px; }
+.capsule-cd > div:last-child { border-right: 0 !important; }
+.capsule-cd b { font: 400 40px/.9 var(--display) !important; color: var(--text) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+.capsule-cd small { font: 500 9px var(--mono) !important; letter-spacing: .14em !important; text-transform: uppercase; color: var(--muted) !important; }
+.capsule-note { font: italic 400 19px var(--display) !important; color: var(--soft) !important; text-align: left !important; }
+
+/* =========================================================
+   15 · PÁGINA OCULTA (palabra secreta)
+   ========================================================= */
+.secret-box { background: var(--card) !important; border: 1px solid var(--rule) !important; border-radius: 0 !important; box-shadow: none !important; text-align: left !important; backdrop-filter: blur(4px); position: relative; }
+.secret-box::before, .secret-box::after { display: none !important; }
+.secret-box::before { content: "" !important; display: block !important; position: absolute !important; right: 0; top: 0; width: 46px; height: 46px; background: linear-gradient(225deg, var(--bg) 50%, var(--sun) 50%) !important; inset: 0 0 auto auto !important; opacity: 1 !important; border-radius: 0 !important; }
+.lock { margin: 0 0 14px !important; }
+.lock svg * { stroke: var(--sun) !important; }
+.secret-form { justify-content: flex-start !important; }
+#secretInput { border-radius: 0 !important; background: none !important; border: 0 !important; border-bottom: 1.5px solid var(--text) !important; color: var(--text) !important; font: 500 15px var(--mono) !important; letter-spacing: .12em; box-shadow: none !important; }
+.secret-hint { font: italic 400 18px var(--display) !important; color: var(--soft) !important; text-align: left !important; }
+.secret-msg { font: 400 19px/1.55 var(--display) !important; color: var(--text) !important; text-align: left !important; }
+.coupon { border-radius: 0 !important; background: var(--sun) !important; color: var(--ink) !important; border: 0 !important; border-left: 2px dashed var(--ink) !important; box-shadow: none !important; }
+.coupon * { color: var(--ink) !important; }
+.coupon-label, .coupon-fine { font: 500 9.5px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; }
+.coupon strong { font: italic 400 26px/1.1 var(--display) !important; }
+
+/* =========================================================
+   16 · CONTRAPORTADA (la pregunta)
+   ========================================================= */
+#proposal .container { text-align: left !important; }
+#proposal .eyebrow { margin-bottom: 10px; }
+.question { font-size: clamp(56px, 15vw, 140px) !important; }
+.actions { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; margin-top: 34px !important; }
+#yes { border-radius: 0 !important; background: var(--sun) !important; color: var(--ink) !important; border: 0 !important; box-shadow: none !important; padding: 18px !important; font: 500 13px var(--mono) !important; letter-spacing: .18em !important; text-transform: uppercase; }
+#no { border-radius: 0 !important; background: none !important; color: var(--text) !important; border: 1.5px solid var(--rule) !important; box-shadow: none !important; padding: 16px !important; font: 500 12px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; }
+.final { font: italic 400 26px/1.2 var(--display) !important; color: var(--text) !important; text-align: left !important; }
+.final-replay { border-radius: 0 !important; font: 500 10.5px var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; }
+.back-foot { margin-top: 60px; display: flex; justify-content: space-between; align-items: flex-end; text-align: left; }
+.back-foot p { font: italic 400 30px/1 var(--display); color: var(--text); }
+.back-foot small { display: block; margin-top: 8px; font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+footer, footer.bye { font: 500 10px var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; color: var(--muted) !important; }
+
+/* =========================================================
+   VISOR DE FOTOS e ÍNDICE DE CAPÍTULOS
+   ========================================================= */
+.lightbox { background: rgba(10,9,8,.96) !important; }
+.lb-btn { border-radius: 0 !important; border: 1.5px solid rgba(241,236,226,.5) !important; background: none !important; }
+#lbCap, .lb-count { font-family: var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; font-size: 11px !important; }
+nav.chapters { font-family: var(--body); }
+nav.chapters a, nav.chapters button { border-radius: 0 !important; }
+
+/* =========================================================
+   AJUSTES (ronda 2)
+   ========================================================= */
+/* portada: la cabecera queda debajo de los botones de arriba */
+.cover-top { top: calc(64px + var(--safe-top)); right: 18px; }
+.mast { top: calc(84px + var(--safe-top)); left: 10px; font-size: 24.6vw; }
+/* bienvenida: el título nunca se sale de la pantalla */
+#intro h1, #intro .intro-text, #intro .kicker { width: auto !important; max-width: 100% !important; white-space: normal !important; overflow-wrap: break-word; }
+#intro h1 { display: block !important; }
+/* textos de acento: amarillo de noche, amarillo tostado de día para que se lean */
+#hero .counter .unit:first-child .num, #hero .counter-phrase b, #hero .names .amp, .step.active b, .memory-copy .date, #starCount, .capsule-date, .reasons-progress * { color: var(--gold) !important; -webkit-text-fill-color: var(--gold) !important; }
+/* de día, las listas largas van sobre papel para leerse encima del paisaje */
+body.light .trip-list, body.light .dreams, body.light .story-steps, body.light .memory-copy, body.light .flight-message, body.light .section-head .subtitle { background: var(--card) !important; padding: 6px 14px !important; box-shadow: var(--shadow-sm); }
+body.light .story-steps { padding-top: 0 !important; }
+body.light .section-head .subtitle { display: inline-block; padding: 10px 14px !important; }
+/* el final ("Sí, quiero"): letras de revista */
+.finale-cont { font: italic 400 64px/1 var(--display) !important; letter-spacing: -.02em; }
+.finale-sub { font: 500 10.5px/1.5 var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; }
+.finale .finale-close { border-radius: 0 !important; background: var(--sun) !important; color: var(--ink) !important; font: 500 11px var(--mono) !important; letter-spacing: .16em; text-transform: uppercase; }
+#intro .intro-inner { width: auto !important; max-width: none !important; left: 24px !important; right: 24px !important; }
+
+/* =========================================================
+   COMPUTADORA: la portada ordena la cabecera arriba y el texto debajo
+   ========================================================= */
+@media (min-width: 900px) {
+  .mast { font-size: 15.2vw; top: calc(86px + var(--safe-top)); left: 14px; }
+  #hero { justify-content: flex-start !important; align-items: flex-start !important; }
+  #hero .hero-content { position: relative; z-index: 4; max-width: 600px; margin: 0 !important; padding: calc(86px + 13vw) 0 0 40px !important; }
+  #hero .counter { margin-left: 0 !important; margin-right: auto !important; width: max-content; }
+  .cover-top { left: 40px; right: 40px; }
+  .cover-foot { left: 40px; right: 40px; }
+}
+
+/* visor de fotos: título en amarillo y foto con esquinas rectas, como el resto de la revista */
+#lbCap { color: var(--sun) !important; }
+#lbImg, .lb-figure img { border-radius: 0 !important; }
+
+/* =========================================================
+   AJUSTES (ronda 3)
+   ========================================================= */
+
+/* 1 · Los animalitos tienen su propio espacio: ya no tapan el encabezado de la página */
+.folio:has(+ .section-head > .perch) { margin-bottom: 104px; }
+.folio:has(+ .section-head > .critter) { margin-bottom: 96px; }
+
+/* 3 · Botones de arriba: más pequeños, translúcidos, y se esconden al bajar (vuelven al subir) */
+header { transition: transform .45s cubic-bezier(.2,.75,.15,1), opacity .35s ease; }
+header.tuck { transform: translateY(calc(-100% - 24px)); opacity: 0; }
+header .controls { gap: 6px; }
+header .icon { width: 38px !important; height: 38px !important; background: color-mix(in srgb, var(--bg) 62%, transparent) !important; border: 1px solid var(--rule) !important; -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important; font-size: 14px; }
+header .icon svg { width: 17px; height: 17px; }
+
+/* 4 · Mapa del cielo: una carta celeste de verdad */
+.constellation { --gold: #f4b400; --gold-2: #ffd54a; --rose: #ffd54a; --star-core: #ffffff; --gold-a15: rgba(244,180,0,.15); --gold-a30: rgba(244,180,0,.3); --gold-a50: rgba(244,180,0,.5);
+  border: 1px solid var(--rule) !important; background: #0b0a0d !important; overflow: hidden !important; }
+.constellation::before { content: "" !important; position: absolute !important; inset: 0 !important; left: 0 !important; top: 0 !important; font: inherit !important; background: radial-gradient(circle at 50% 48%, rgba(30,27,36,.9) 0%, rgba(14,12,16,.6) 55%, rgba(11,10,13,0) 80%) !important; }
+.constellation.complete::before { background: radial-gradient(circle at 50% 48%, rgba(244,180,0,.13) 0%, rgba(14,12,16,.55) 55%, rgba(11,10,13,0) 80%) !important; }
+.constellation::after { content: "Carta celeste · Lima · 25·01·2026 · 00:00"; position: absolute; left: 12px; top: 11px; z-index: 2; font: 500 8.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(241,236,226,.6); pointer-events: none; }
+.constellation .galaxy { filter: saturate(.3) brightness(.95); }
+.chart-grid { pointer-events: none; }
+.chart-grid .ring, .chart-grid .spoke { fill: none; stroke: rgba(241,236,226,.14); stroke-width: .6; }
+.chart-grid .ring.dash { stroke-dasharray: 2 4; }
+.chart-grid .rim { fill: none; stroke: rgba(241,236,226,.4); stroke-width: .8; }
+.chart-grid .tick { stroke: rgba(241,236,226,.4); stroke-width: .7; }
+.chart-grid text { font: 500 7.5px var(--mono); letter-spacing: .12em; fill: rgba(241,236,226,.55); text-anchor: middle; dominant-baseline: middle; }
+.chart-grid text.cardinal { font: italic 400 13px var(--display); fill: var(--sun); letter-spacing: 0; }
+.cstar .shape { fill: #ffd54a !important; filter: drop-shadow(0 0 4px rgba(255,213,74,.95)) drop-shadow(0 0 12px rgba(244,180,0,.55)) !important; }
+.cstar.found .shape, .cstar.active .shape { fill: #fff !important; }
+.cstar .ring { stroke: var(--sun) !important; }
+.clabel { font: 500 7.5px var(--mono); letter-spacing: .12em; fill: rgba(241,236,226,.6); pointer-events: none; }
+.cstar.found .clabel { fill: var(--sun); }
+.heart-guide { stroke: #ffd54a !important; stroke-opacity: .3 !important; }
+.heart-line { stroke: #ffe9a8 !important; filter: drop-shadow(0 0 4px rgba(255,213,74,.9)) drop-shadow(0 0 10px rgba(244,180,0,.6)) !important; }
+/* de día, la carta va impresa en papel */
+body.light .constellation { --gold: #c99400; --gold-2: #f4b400; --rose: #f4b400; --star-core: #161311; background: #f3ede1 var(--grain) !important; border-color: rgba(22,19,17,.25) !important; box-shadow: var(--shadow-sm); }
+body.light .constellation::before { background: radial-gradient(circle at 50% 48%, rgba(244,180,0,.08), transparent 70%) !important; }
+body.light .constellation::after { color: #6f675e; }
+body.light .chart-grid .ring, body.light .chart-grid .spoke { stroke: rgba(22,19,17,.16); }
+body.light .chart-grid .rim, body.light .chart-grid .tick { stroke: rgba(22,19,17,.45); }
+body.light .chart-grid text { fill: #6f675e; }
+body.light .chart-grid text.cardinal { fill: var(--sun-ink); }
+body.light .cstar .shape { fill: #e0a400 !important; filter: drop-shadow(0 0 3px rgba(244,180,0,.6)) !important; }
+body.light .cstar.found .shape, body.light .cstar.active .shape { fill: #161311 !important; }
+body.light .cstar .halo { opacity: .35; }
+body.light .clabel { fill: #6f675e; }
+body.light .cstar.found .clabel { fill: var(--sun-ink); }
+body.light .heart-guide { stroke: #161311 !important; stroke-opacity: .25 !important; }
+body.light .heart-line { stroke: var(--sun-ink) !important; filter: none !important; }
+body.light .constellation .dust { fill: rgba(22,19,17,.35); }
+
+/* 5 · El sobre de la carta: papel crema, como la correspondencia */
+#envelopeWrap { --env: #e4d8c4; --env-2: #f1e9db; }
+#envelopeWrap .env-back, #envelopeWrap .env-front { border-radius: 2px !important; border-color: rgba(22,19,17,.14) !important; }
+#envelopeWrap .env-flap { border-radius: 2px 2px 0 0 !important; background: linear-gradient(180deg, #f3ebde, #e2d5bf) !important; }
+#envelopeWrap .env-front { background: linear-gradient(175deg, #f1e9db, #e4d8c4 75%) !important; }
+#envelopeWrap .env-front::before { background:
+    linear-gradient(to top right, transparent 49.6%, rgba(22,19,17,.13) 50%, transparent 50.4%) left bottom / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent 49.6%, rgba(22,19,17,.13) 50%, transparent 50.4%) right bottom / 50% 100% no-repeat !important; }
+#envelopeWrap .env-front::after { content: "Para: mi amor ♡ — entrega en mano"; position: absolute; left: 7%; bottom: 8%; font: 500 8.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #6f675e; }
+#envelopeWrap .env-peek { border-radius: 0 !important; background: var(--paper-3) !important; }
+#envelopeWrap .envelope { filter: drop-shadow(0 24px 40px rgba(0,0,0,.4)); }
+body.light #envelopeWrap .envelope { filter: drop-shadow(0 18px 30px rgba(60,45,30,.22)); }
+
+/* 6 · Piezas que quedaban con el diseño anterior */
+.fm-toggle { margin: 4px 0 20px !important; padding: 13px 18px !important; border: 0 !important; border-radius: 0 !important; background: var(--sun) !important; color: var(--ink) !important; font: 500 10.5px/1 var(--mono) !important; letter-spacing: .16em !important; text-transform: uppercase; }
+#no.runaway { background: var(--card) !important; color: var(--text) !important; border: 1.5px solid var(--text) !important; padding: 12px 16px !important; font: 500 10.5px var(--mono) !important; letter-spacing: .14em !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: var(--shadow-sm) !important; }
+/* menú ≡: el índice de la revista */
+.chapters.open { background: rgba(8,7,6,.55) !important; }
+body.light .chapters.open { background: rgba(40,30,20,.25) !important; }
+.ch-sheet { background: #121110 var(--grain) !important; border-left: 1px solid var(--rule) !important; box-shadow: -20px 0 50px rgba(0,0,0,.45) !important; border-radius: 0 !important; }
+body.light .ch-sheet { background: #f3ede1 var(--grain) !important; box-shadow: -20px 0 50px rgba(60,45,30,.2) !important; }
+.ch-close { border-radius: 0 !important; border: 1.5px solid var(--text) !important; background: none !important; color: var(--text) !important; }
+.ch-kicker { display: inline-flex !important; align-items: center; gap: 10px; font: 500 10.5px var(--mono) !important; letter-spacing: .2em; text-transform: uppercase; color: var(--muted) !important; }
+.ch-kicker::before { content: ""; width: 10px; height: 10px; background: var(--sun); }
+.ch-title { font: 400 54px/.95 var(--display) !important; letter-spacing: -.02em; margin: 8px 0 18px !important; padding-bottom: 14px; border-bottom: 1.5px solid var(--text); }
+.ch-title em { font-style: italic; color: var(--gold); }
+.ch-list { gap: 0 !important; }
+.ch-list a { grid-template-columns: 40px 1fr auto !important; border: 0 !important; border-bottom: 1px solid var(--rule) !important; border-radius: 0 !important; padding: 12px 4px !important; }
+.ch-num { font: 400 24px/1 var(--display) !important; color: var(--text) !important; text-align: left !important; font-style: normal !important; }
+.ch-name { font: 500 15.5px/1.25 var(--body) !important; font-style: normal !important; }
+.ch-page { font: 500 10.5px var(--mono); color: var(--muted); }
+.ch-here { grid-column: 2 / -1 !important; font: 500 9.5px var(--mono) !important; letter-spacing: .16em !important; color: var(--gold) !important; }
+.ch-list a.current { background: color-mix(in srgb, var(--sun) 13%, transparent) !important; box-shadow: inset 4px 0 0 var(--sun); }
+.ch-list a.current .ch-num { color: var(--gold) !important; }
+@media (hover: hover) { .ch-list a:hover { background: color-mix(in srgb, var(--sun) 8%, transparent) !important; transform: none !important; } }
+
+/* carta celeste: se apaga el reflejo del sol del diseño anterior y la cuadrícula de noche se ve un poco más */
+body.light .constellation::after { left: 12px !important; top: 11px !important; right: auto !important; bottom: auto !important; background: none !important; -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; z-index: 2 !important; }
+body.light .constellation::before { -webkit-mask-image: none !important; mask-image: none !important; filter: none !important; }
+.chart-grid .ring, .chart-grid .spoke { stroke: rgba(241,236,226,.2); }
+.chart-grid .rim, .chart-grid .tick { stroke: rgba(241,236,226,.5); }
+body.light .chart-grid .ring, body.light .chart-grid .spoke { stroke: rgba(22,19,17,.16); }
+body.light .chart-grid .rim, body.light .chart-grid .tick { stroke: rgba(22,19,17,.45); }
+
+/* =========================================================
+   AJUSTES (ronda 4)
+   ========================================================= */
+
+/* 1 · El final ("Sí, quiero"): la última página de la revista */
+.finale { background: radial-gradient(ellipse at 50% 38%, rgba(244,180,0,.075), transparent 62%), var(--grain), #0b0a0d !important; }
+.finale::before, .finale::after { position: absolute; z-index: 2; top: calc(22px + var(--safe-top)); font: 500 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: rgba(241,236,226,.55); pointer-events: none; }
+.finale::before { content: "Nosotros · Edición Nº 1"; left: 20px; }
+.finale::after { content: "p. 56"; right: 20px; }
+.finale-text { max-width: 560px; margin: 0 auto; }
+.finale-text::before { content: "Fin de la edición"; display: inline-block; padding-left: 18px; margin-bottom: 12px; font: 500 10px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(241,236,226,.6); background: linear-gradient(var(--sun), var(--sun)) 0 50% / 9px 9px no-repeat; }
+.finale-cont { color: var(--sun) !important; text-shadow: 0 0 34px rgba(244,180,0,.22) !important; }
+.finale-sub { color: rgba(241,236,226,.7) !important; max-width: 440px; margin: 14px auto 0 !important; padding-top: 12px; border-top: 1px solid rgba(241,236,226,.22); }
+.finale .finale-close { border: 0 !important; padding: 15px 22px !important; margin-top: 22px !important; box-shadow: none !important; }
+.finale .finale-close:focus { outline: none; }
+.finale .finale-close:focus-visible { outline: 1.5px solid var(--sun); outline-offset: 4px; }
+@media (hover: hover) { .finale .finale-close:hover { background: #ffc61a !important; color: var(--ink) !important; } }
+/* de día: papel de revista, sin el atardecer rosado */
+.finale.day { background: radial-gradient(ellipse at 50% 38%, rgba(244,180,0,.13), transparent 62%), var(--grain), #f3ede1 !important; }
+.finale.day .finale-sea { display: none !important; }
+.finale.day::before, .finale.day::after { color: #6f675e; }
+.finale.day .finale-text::before { color: #6f675e; }
+.finale.day .finale-cont { color: #161311 !important; text-shadow: none !important; }
+.finale.day .finale-sub { color: #6f675e !important; border-top-color: rgba(22,19,17,.2); }
+.finale.day .finale-close { background: var(--sun) !important; color: var(--ink) !important; }
+.finale.day .finale-close:focus-visible { outline-color: #161311; }
+
+/* 2 · "Ábrela cuando…": el sobre que se abre también es de papel crema */
+.ow-fly { --env: #e4d8c4; --env-2: #f1e9db; }
+.owf-back, .owf-front, .owf-flap { border-radius: 2px !important; }
+.owf-back { background: #d9ccb6 var(--grain) !important; border: 1px solid rgba(22,19,17,.16) !important; }
+.owf-front { background: linear-gradient(175deg, #f1e9db, #e4d8c4 75%) !important; }
+.owf-flap { background: linear-gradient(180deg, #f3ebde, #e2d5bf) !important; }
+.owf-paper { border-radius: 0 !important; background: var(--paper-3) var(--grain) !important; box-shadow: 0 -3px 10px rgba(22,19,17,.1) !important; }
+.owf-paper i { height: 2px !important; border-radius: 0 !important; background: rgba(22,19,17,.16) !important; }
+body.light .owf-back { box-shadow: 0 24px 44px rgba(60,45,30,.25) !important; }
+
+/* 3 · Sueños y lista del viaje ya cumplidos: tachado en amarillo, sin marcas sobrantes */
+.dream.done .dream-num::after { content: none !important; display: none !important; }
+.trip-item[aria-pressed="true"] .trip-text, .dream[aria-pressed="true"] .dream-text { background: none !important; color: var(--muted) !important; opacity: 1 !important; text-decoration: line-through !important; text-decoration-color: var(--sun) !important; text-decoration-thickness: 2px !important; }
+
+/* 4 · Banda sonora en computadora: Lado A a la izquierda, Lado B a la derecha */
+@media (min-width: 821px) {
+  .tracklist { grid-template-columns: repeat(2, 1fr) !important; grid-auto-flow: column !important; grid-template-rows: repeat(var(--rows, 6), auto) !important; column-gap: 40px !important; }
+}
+
+/* 5 · Las fotos se revelan a color al llegar a ellas, como una foto que se revela */
+#hero .hero-eyes img { filter: grayscale(1) contrast(1.1) brightness(1) !important; transition: filter 3.2s cubic-bezier(.4,0,.2,1); }
+body.opened #hero .hero-eyes img { filter: grayscale(0) contrast(1.04) brightness(.9) !important; transition-delay: 6s; }
+body.light.opened #hero .hero-eyes img { filter: grayscale(0) contrast(1) brightness(1) !important; }
+.toc-cover img { transition: filter 2.4s cubic-bezier(.4,0,.2,1) .2s; }
+.toc-cover.revelada img { filter: grayscale(0) contrast(1); }
+.js .memory .memory-media img { transition: filter 2.6s cubic-bezier(.4,0,.2,1) .2s !important; }
+.js .memory.lit .memory-media img, .memory-media.revelada img { filter: grayscale(0) contrast(1) !important; }
+.moment-carousel img { transition: filter 2.4s cubic-bezier(.4,0,.2,1), opacity .8s ease, transform .8s ease; }
+.moment-card.revelada .moment-carousel img { filter: none; }
+.secret-photo img { transition: filter 2.6s cubic-bezier(.4,0,.2,1) .8s !important; }
+.secret-photo.revelada img { filter: grayscale(0) contrast(1) !important; }
+@media (prefers-reduced-motion: reduce) {
+  #hero .hero-eyes img, .toc-cover img, .js .memory .memory-media img, .moment-carousel img, .secret-photo img { transition: none !important; }
+}
+
+
+
+
+/* =========================================================
+   02 · DOS CAMINOS — DISEÑO EDITORIAL ROMÁNTICO
+   ========================================================= */
+
+#journey .section-head {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 48px !important;
+  text-align: center !important;
+}
+
+#journey .section-head .eyebrow {
+  justify-content: center;
+  margin-bottom: 24px !important;
+}
+
+/* Título principal */
+
+#journey .section-head .title {
+  font-family: var(--display) !important;
+  font-size: clamp(46px, 7vw, 96px) !important;
+  font-weight: 400 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.035em !important;
+  text-align: center !important;
+  margin: 0 auto 32px !important;
+  text-wrap: balance;
+}
+
+#journey .section-head .title span {
+  display: block;
+  font-style: italic;
+}
+
+/* Introducción */
+
+#journey .journey-intro {
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#journey .journey-intro .subtitle {
+  max-width: 100% !important;
+  margin: 0 auto 20px !important;
+  font-family: var(--body) !important;
+  font-size: clamp(16px, 1.4vw, 20px) !important;
+  font-weight: 400 !important;
+  line-height: 1.8 !important;
+  color: var(--soft) !important;
+  text-align: center !important;
+  text-wrap: pretty;
+}
+
+/* Dedicatoria final */
+
+#journey .journey-dedication {
+  font-family: var(--display);
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--sun);
+  text-align: center;
+  margin: 26px auto 0;
+}
+
+/* Adaptación al modo claro */
+
+body.light #journey .journey-dedication {
+  color: var(--sun-ink);
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 600px) {
+
+  #journey .section-head {
+    margin-bottom: 32px !important;
+  }
+
+  #journey .section-head .title {
+    font-size: clamp(40px, 11vw, 62px) !important;
+    line-height: 1.02 !important;
+    margin-bottom: 24px !important;
+  }
+
+  #journey .journey-intro {
+    max-width: 100%;
+    padding: 0 6px;
+  }
+
+  #journey .journey-intro .subtitle {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    margin-bottom: 16px !important;
+  }
+
+  #journey .journey-dedication {
+    font-size: 32px;
+    margin-top: 22px;
+  }
+}

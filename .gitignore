@@ -1,0 +1,14 @@
+# Copias originales y archivos locales que no forman parte de la web.
+/fotos-originales/
+# Versiones PNG sin uso; la página usa sus equivalentes JPG.
+/img/Momentos_Juntos/3.png
+/img/Momentos_Juntos/5.png
+/img/Momentos_Juntos/6.png
+/.vscode/
+/.local/
+/node_modules/
+Thumbs.db
+.DS_Store
+.env
+.env.*
+*.log
